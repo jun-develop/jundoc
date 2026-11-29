@@ -101,6 +101,17 @@ import (
       <tr><td>ModuleLine</td><td>string</td><td><span lang="en">The line inserted (with two tabs), e.g. <code>"product.Module,"</code>.</span><span lang="vi">Dòng được chèn (thụt hai tab), vd. <code>"product.Module,"</code>.</span></td></tr>
     </table></div>
 
+    <h3 style="margin-top:22px">CommandOptions</h3>
+    <div class="jd-tablewrap"><table class="jd-params c-blue">
+      <tr><th>field</th><th><span lang="en">type</span><span lang="vi">kiểu</span></th><th><span lang="en">meaning</span><span lang="vi">ý nghĩa</span></th></tr>
+      <tr><td>Pascal · Signature · Package</td><td>string</td><td><span lang="en">Command name (<code>"SyncOrders"</code>), CLI signature (<code>"order:sync"</code>), and package name (<code>"command"</code> or <code>"commands"</code>).</span><span lang="vi">Tên command (<code>"SyncOrders"</code>), signature (<code>"order:sync"</code>), và tên package (<code>"command"</code> hoặc <code>"commands"</code>).</span></td></tr>
+      <tr><td>Template</td><td>string</td><td><span lang="en">The <code>text/template</code> source for the command file.</span><span lang="vi">Mã nguồn <code>text/template</code> của file command mẫu.</span></td></tr>
+      <tr><td>FilePath</td><td>string</td><td><span lang="en">Destination path for the command file. Refuses to overwrite.</span><span lang="vi">Đường dẫn file command cần tạo. Từ chối ghi đè nếu file đã có.</span></td></tr>
+      <tr><td>ModuleFile · Marker</td><td>string</td><td><span lang="en">Fx module file to register in, e.g. <code>"module.go"</code>, and marker to insert after (e.g. <code>"// COMMANDS"</code>).</span><span lang="vi">File Fx module cần đăng ký, vd. <code>"module.go"</code>, và marker để chèn sau nó (vd. <code>"// COMMANDS"</code>).</span></td></tr>
+      <tr><td>Imports · Module</td><td>[]string · string</td><td><span lang="en">Optional imports to add to <code>ModuleFile</code>, anchored to <code>Module + "/"</code>.</span><span lang="vi">Các import cần thêm vào <code>ModuleFile</code> (nếu chưa có), neo theo <code>Module + "/"</code>.</span></td></tr>
+      <tr><td>ConstructorPrefix</td><td>string</td><td><span lang="en">Prefix for constructor in Fx registration (e.g. <code>"command."</code> for feature commands).</span><span lang="vi">Tiền tố constructor khi đăng ký Fx (vd. <code>"command."</code> cho feature command).</span></td></tr>
+    </table></div>
+
     <h3 style="margin-top:22px">RemoveOptions</h3>
     <div class="jd-tablewrap"><table class="jd-params c-blue">
       <tr><th>field</th><th><span lang="en">type</span><span lang="vi">kiểu</span></th><th><span lang="en">meaning</span><span lang="vi">ý nghĩa</span></th></tr>
@@ -155,7 +166,7 @@ func main() {
         console.Fatalf("%v", err)
     }
 
-    err = scaffold.Generate(scaffold.GenerateOptions{
+    err = scaffold.GenerateFeature(scaffold.GenerateOptions{
         Data: data,
         Files: []scaffold.File{
             {Path: filepath.Join("internal/features", data.Name, "module.go"), Template: moduleTmpl},
@@ -173,7 +184,7 @@ func main() {
 </pre></div>
       </div></div>
       <div class="jd-explain">
-        <div class="jd-ex c-green" data-code="#code-quick" data-show="11-19"><span class="n">1</span><span class="w"><span lang="en">Templates are yours</span><span lang="vi">Template là của bạn</span></span><span class="x" lang="en">Plain <code>text/template</code> strings. The dot is a <code>FeatureData</code>: <code>.Name .Pascal .Camel .Plural .Table .Model .Module</code>.</span><span class="x" lang="vi">Chuỗi <code>text/template</code> bình thường. Dấu chấm là một <code>FeatureData</code>: <code>.Name .Pascal .Camel .Plural .Table .Model .Module</code>.</span></div>
+        <div class="jd-ex c-green" data-code="#code-quick" data-show="11-19"><span class="n">1</span><span class="w"><span lang="en">Templates are yours</span><span lang="vi">Template là của bạn</span></span><span class="x" lang="en">Plain <code>text/template</code> strings. The dot is a <code>FeatureData</code>: <code>.Name .Pascal .Camel .Plural .PascalPlural .Table .TableUpper .NameWords .PluralWords .PluralTitle .Model .Module</code>. Built-in template helpers: <code>backtick</code>, <code>tag</code>, <code>toPascal</code>, <code>toCamel</code>, <code>toSnake</code>, <code>upper</code>, <code>lower</code>; <code>@@</code> is auto-converted to backticks.</span><span class="x" lang="vi">Chuỗi <code>text/template</code> thông thường. Dấu chấm là một <code>FeatureData</code>: <code>.Name .Pascal .Camel .Plural .PascalPlural .Table .TableUpper .NameWords .PluralWords .PluralTitle .Model .Module</code>. Helper có sẵn: <code>backtick</code>, <code>tag</code>, <code>toPascal</code>, <code>toCamel</code>, <code>toSnake</code>, <code>upper</code>, <code>lower</code>; <code>@@</code> tự động chuyển thành backtick.</span></div>
         <div class="jd-ex c-green" data-code="#code-quick" data-show="25"><span class="n">2</span><span class="w">NewFeatureData</span><span class="x" lang="en">Third argument overrides the table name; <code>""</code> → the pluralized name (<code>category</code> → <code>categories</code>). Validate the name yourself (Jungo uses <code>^[a-z][a-z_]*$</code>: its permission codes such as <code>order_items:read</code> must match the database's <code>^[a-z_]+:[a-z_]+$</code>).</span><span class="x" lang="vi">Tham số thứ ba ghi đè tên bảng; <code>""</code> → tên ở dạng số nhiều (<code>category</code> → <code>categories</code>). Tự kiểm tra tên (Jungo dùng <code>^[a-z][a-z_]*$</code>: mã permission như <code>order_items:read</code> phải khớp <code>^[a-z_]+:[a-z_]+$</code> của database).</span></div>
         <div class="jd-ex c-green" data-code="#code-quick" data-show="27-30"><span class="n">3</span><span class="w">NextMigrationSeq</span><span class="x" lang="en">Highest <code>NNNNNN_*.up.sql</code> + 1, as 6 digits. Missing dir → <code>"000001"</code>.</span><span class="x" lang="vi">Số lớn nhất của <code>NNNNNN_*.up.sql</code> + 1, dạng 6 chữ số. Thư mục không tồn tại → <code>"000001"</code>.</span></div>
         <div class="jd-ex c-green" data-code="#code-quick" data-show="32-37"><span class="n">4</span><span class="w">Files</span><span class="x" lang="en">If <b>any</b> path already exists, nothing is written. Parent directories are created.</span><span class="x" lang="vi">Nếu <b>bất kỳ</b> đường dẫn nào đã tồn tại thì không ghi gì cả. Thư mục cha được tự tạo.</span></div>
@@ -223,13 +234,18 @@ func main() {
 func NewFeatureData(name, module, table string) FeatureData
 
 type FeatureData struct {
-    Name   string // as given, snake_case: "order_item"
-    Pascal string // "OrderItem"
-    Camel  string // "orderItem"
-    Plural string // Name pluralized: "order_items" (URL path segment)
-    Table  string // table arg, or Plural: "order_items"
-    Model  string // sqlc struct for Table, singularized: "OrderItem"
-    Module string // your Go module path
+    Name         string // as given, snake_case: "order_item"
+    Pascal       string // "OrderItem"
+    Camel        string // "orderItem"
+    Plural       string // Name pluralized: "order_items" (URL path segment)
+    PascalPlural string // Plural in PascalCase: "OrderItems"
+    Table        string // table arg, or Plural: "order_items"
+    TableUpper   string // Table in UPPER_CASE: "ORDER_ITEMS"
+    NameWords    string // Name formatted as words: "Order item"
+    PluralWords  string // Plural formatted as words: "order items"
+    PluralTitle  string // Plural words capitalized: "Order items"
+    Model        string // sqlc struct for Table, singularized: "OrderItem"
+    Module       string // your Go module path
 }
 </pre></div>
         <ul>
@@ -254,17 +270,18 @@ type FeatureData struct {
       </div>
 
       <div class="jd-sym c-green">
-        <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Generate · File · GenerateOptions</span></div>
+        <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">GenerateFeature · Generate · File · GenerateOptions</span></div>
         <div class="jd-term"><pre data-hl="go">
-func Generate(cfg GenerateOptions) error
+func GenerateFeature(cfg GenerateOptions) error
+func Generate(cfg GenerateOptions) error // alias for GenerateFeature
 
 type File struct {
     Path     string
     Template string
 }
 </pre></div>
-        <p lang="en">Steps, in order (fields of <code>GenerateOptions</code> are in <a href="#setup">Setup</a>). Every returned error is prefixed <code>scaffold: </code>, e.g. <code>scaffold: add import: …</code>:</p>
-        <p lang="vi">Các bước, theo thứ tự (các field của <code>GenerateOptions</code> ở mục <a href="#setup">Cài đặt</a>). Mọi lỗi trả về đều có tiền tố <code>scaffold: </code>, vd. <code>scaffold: add import: …</code>:</p>
+        <p lang="en">Steps, in order (fields of <code>GenerateOptions</code> are in <a href="#setup">Setup</a>). Templates have built-in helpers (<code>backtick</code>, <code>tag</code>, <code>toPascal</code>, <code>toCamel</code>, <code>toSnake</code>, <code>upper</code>, <code>lower</code>), <code>@@</code> is converted to backticks, and test case tables are auto-aligned. Every returned error is prefixed <code>scaffold: </code>, e.g. <code>scaffold: add import: …</code>:</p>
+        <p lang="vi">Các bước, theo thứ tự (các field của <code>GenerateOptions</code> ở mục <a href="#setup">Cài đặt</a>). Template có sẵn các helper (<code>backtick</code>, <code>tag</code>, <code>toPascal</code>, <code>toCamel</code>, <code>toSnake</code>, <code>upper</code>, <code>lower</code>), <code>@@</code> được chuyển thành backtick, và bảng test case được tự động canh cột. Mọi lỗi trả về đều có tiền tố <code>scaffold: </code>, vd. <code>scaffold: add import: …</code>:</p>
         <ol>
           <li lang="en">If any <code>File.Path</code> exists → <code>&lt;path&gt; already exists — refusing to overwrite</code>, nothing written.</li>
           <li lang="vi">Nếu có <code>File.Path</code> nào đã tồn tại → <code>&lt;path&gt; already exists — refusing to overwrite</code>, không ghi gì.</li>
@@ -280,6 +297,40 @@ type File struct {
           <li lang="vi">Chèn <code>ModuleLine</code> sau <code>Marker</code> → lỗi <code>add module line: …</code> (vd. <code>marker "// FEATURES" not found in …</code>).</li>
           <li lang="en"><code>gofmt -w FxFile</code>, prints <code>Registered in …</code>.</li>
           <li lang="vi"><code>gofmt -w FxFile</code>, in <code>Registered in …</code>.</li>
+        </ol>
+      </div>
+
+      <div class="jd-sym c-green">
+        <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">GenerateCommand · CommandOptions</span></div>
+        <div class="jd-term"><pre data-hl="go">
+func GenerateCommand(cfg CommandOptions) error
+
+type CommandOptions struct {
+    Pascal            string
+    Signature         string
+    Package           string
+    Template          string
+    FilePath          string
+    ModuleFile        string
+    Marker            string
+    Imports           []string
+    Module            string
+    ConstructorPrefix string
+}
+</pre></div>
+        <ol>
+          <li lang="en">Validates that <code>ModuleFile</code> contains <code>Marker</code>.</li>
+          <li lang="vi">Kiểm tra <code>ModuleFile</code> phải chứa <code>Marker</code>.</li>
+          <li lang="en">Refuses to overwrite if <code>FilePath</code> already exists.</li>
+          <li lang="vi">Từ chối ghi đè nếu <code>FilePath</code> đã tồn tại.</li>
+          <li lang="en">Renders <code>Template</code> with <code>cfg</code> and writes the file.</li>
+          <li lang="vi">Render <code>Template</code> với dữ liệu <code>cfg</code> và ghi file.</li>
+          <li lang="en">Ensures required <code>Imports</code> are added to <code>ModuleFile</code> (anchored to <code>Module + "/"</code>).</li>
+          <li lang="vi">Đảm bảo các <code>Imports</code> cần thiết được thêm vào <code>ModuleFile</code> (neo theo <code>Module + "/"</code>).</li>
+          <li lang="en">Inserts the Fx registration block (<code>fx.Provide(fx.Annotate(...))</code>) after <code>Marker</code>.</li>
+          <li lang="vi">Chèn khối đăng ký Fx (<code>fx.Provide(fx.Annotate(...))</code>) vào sau <code>Marker</code>.</li>
+          <li lang="en">Runs <code>gofmt -w</code> on both <code>FilePath</code> and <code>ModuleFile</code>.</li>
+          <li lang="vi">Chạy <code>gofmt -w</code> cho cả <code>FilePath</code> và <code>ModuleFile</code>.</li>
         </ol>
       </div>
 
@@ -310,9 +361,9 @@ type File struct {
     </div>
     <div class="jd-tablewrap" style="margin-top:16px"><table class="jd-params c-orange">
       <tr><th>file</th><th><span lang="en">what it does</span><span lang="vi">làm gì</span></th></tr>
-      <tr><td>cmd/scaffold/main.go</td><td lang="en">Flags <code>-type</code>, <code>-name</code>, <code>-mode</code>, <code>-table</code>, <code>-signature</code>, <code>-feature</code>. Validates the name with <code>^[a-z][a-z_]*$</code>. Create: <code>NewFeatureData(name, "jungo", table)</code> → <code>NextMigrationSeq("internal/database/primary/migrations")</code> → <code>Generate</code> with <code>FxFile "internal/app/fx.go"</code>, <code>Marker "// FEATURES"</code>, <code>ModuleLine "&lt;name&gt;.Module,"</code>. Remove: <code>Remove</code> with the feature dir + <code>internal/database/primary/sqlc/&lt;name&gt;.sql.go</code> + <code>internal/database/primary/queries/&lt;name&gt;.sql</code>, then prints the manual migrate-down / rm / sqlc steps.</td><td lang="vi">Các flag <code>-type</code>, <code>-name</code>, <code>-mode</code>, <code>-table</code>, <code>-signature</code>, <code>-feature</code>. Kiểm tra tên bằng <code>^[a-z][a-z_]*$</code>. Tạo: <code>NewFeatureData(name, "jungo", table)</code> → <code>NextMigrationSeq("internal/database/primary/migrations")</code> → <code>Generate</code> với <code>FxFile "internal/app/fx.go"</code>, <code>Marker "// FEATURES"</code>, <code>ModuleLine "&lt;name&gt;.Module,"</code>. Gỡ: <code>Remove</code> với thư mục feature + <code>internal/database/primary/sqlc/&lt;name&gt;.sql.go</code> + <code>internal/database/primary/queries/&lt;name&gt;.sql</code>, rồi in các bước thủ công migrate-down / rm / sqlc.</td></tr>
-      <tr><td>cmd/scaffold/templates.go</td><td lang="en"><code>featureFiles(data, seq)</code> returns the 13 <code>scaffold.File</code>s: up/down migration, queries, domain (+ errors, + permission.go), repository, service (+ test), dto, handler, router, module.go. The up migration also inserts the four <code>&lt;plural&gt;:*</code> permissions and grants them to <code>super_admin</code>; the down migration deletes them. The generated router puts the injected <code>middleware.Authenticate</code> on the group and wraps every route in <code>guard.Can</code>, like <code>user_router.go</code>. The generated <code>module.go</code> provides the permissions to the <code>permissions</code> Fx group, registers their labels ("View order items") and contains a <code>// COMMANDS</code> marker. Before scaffold renders a template, <code>fill</code> replaces placeholders that text/template has no function for: <code>PASCAL_PLURAL</code> (<code>OrderItems</code>), <code>TABLE_UPPER</code>, <code>NAME_WORDS</code> ("Order item"), <code>PLURAL_WORDS</code> ("order items"), <code>PLURAL_TITLE</code> ("Order items") and <code>@@</code> (a backtick, for struct tags inside Go raw strings).</td><td lang="vi"><code>featureFiles(data, seq)</code> trả về 13 <code>scaffold.File</code>: migration up/down, queries, domain (+ errors, + permission.go), repository, service (+ test), dto, handler, router, module.go. Migration up còn chèn bốn permission <code>&lt;plural&gt;:*</code> và cấp cho <code>super_admin</code>; migration down xóa chúng. Router sinh ra gắn <code>middleware.Authenticate</code> được inject lên group và bọc mọi route bằng <code>guard.Can</code>, giống <code>user_router.go</code>. File <code>module.go</code> sinh ra cung cấp permission cho Fx group <code>permissions</code>, đăng ký nhãn của chúng ("View order items") và có marker <code>// COMMANDS</code>. Trước khi scaffold render template, <code>fill</code> thay các placeholder mà text/template không có hàm để tính: <code>PASCAL_PLURAL</code> (<code>OrderItems</code>), <code>TABLE_UPPER</code>, <code>NAME_WORDS</code> ("Order item"), <code>PLURAL_WORDS</code> ("order items"), <code>PLURAL_TITLE</code> ("Order items") và <code>@@</code> (dấu backtick, cho struct tag bên trong raw string của Go).</td></tr>
-      <tr><td>cmd/scaffold/command.go</td><td lang="en"><code>make command</code>. Uses scaffold only for <code>NewFeatureData(…).Pascal</code>; writing the file, inserting the <code>fx.Provide(fx.Annotate(…))</code> block after <code>// COMMANDS</code> and adding imports are done by its <b>own</b> helpers (<code>writeCommandFile</code>, <code>insertAfterMarker</code>, <code>insertImportLineIfMissing</code>) — copies of scaffold's internal logic, also refusing to overwrite.</td><td lang="vi"><code>make command</code>. Chỉ dùng scaffold cho <code>NewFeatureData(…).Pascal</code>; ghi file, chèn khối <code>fx.Provide(fx.Annotate(…))</code> sau <code>// COMMANDS</code> và thêm import do các helper <b>riêng</b> của nó làm (<code>writeCommandFile</code>, <code>insertAfterMarker</code>, <code>insertImportLineIfMissing</code>) — bản sao logic nội bộ của scaffold, cũng từ chối ghi đè.</td></tr>
+      <tr><td>cmd/scaffold/main.go</td><td lang="en">Flags <code>-type</code>, <code>-name</code>, <code>-mode</code>, <code>-table</code>, <code>-signature</code>, <code>-feature</code>. Validates the name with <code>^[a-z][a-z_]*$</code>. Create: <code>NewFeatureData(name, "jungo", table)</code> → <code>NextMigrationSeq("internal/database/primary/migrations")</code> → <code>GenerateFeature</code> with <code>FxFile "internal/app/fx.go"</code>, <code>Marker "// FEATURES"</code>, <code>ModuleLine "&lt;name&gt;.Module,"</code>. Remove: <code>Remove</code> with the feature dir + <code>internal/database/primary/sqlc/&lt;name&gt;.sql.go</code> + <code>internal/database/primary/queries/&lt;name&gt;.sql</code>, then prints the manual migrate-down / rm / sqlc steps.</td><td lang="vi">Các flag <code>-type</code>, <code>-name</code>, <code>-mode</code>, <code>-table</code>, <code>-signature</code>, <code>-feature</code>. Kiểm tra tên bằng <code>^[a-z][a-z_]*$</code>. Tạo: <code>NewFeatureData(name, "jungo", table)</code> → <code>NextMigrationSeq("internal/database/primary/migrations")</code> → <code>GenerateFeature</code> với <code>FxFile "internal/app/fx.go"</code>, <code>Marker "// FEATURES"</code>, <code>ModuleLine "&lt;name&gt;.Module,"</code>. Gỡ: <code>Remove</code> với thư mục feature + <code>internal/database/primary/sqlc/&lt;name&gt;.sql.go</code> + <code>internal/database/primary/queries/&lt;name&gt;.sql</code>, rồi in các bước thủ công migrate-down / rm / sqlc.</td></tr>
+      <tr><td>cmd/scaffold/templates.go</td><td lang="en"><code>featureFiles(data, seq)</code> returns the 14 <code>scaffold.File</code>s: up/down migration, queries, domain (+ errors, + permission.go), repository, service (+ test, + fakes), dto, handler, router, module.go. The up migration also inserts the four <code>&lt;plural&gt;:*</code> permissions and grants them to <code>super_admin</code>; the down migration deletes them. The generated router puts the injected <code>middleware.Authenticate</code> on the group and wraps every route in <code>guard.Can</code>, like <code>user_router.go</code>. The generated <code>module.go</code> provides the permissions to the <code>permissions</code> Fx group, registers their labels ("View order items") and contains a <code>// COMMANDS</code> marker. Templates use standard <code>text/template</code> syntax with <code>FeatureData</code> fields (<code>.PascalPlural</code>, <code>.TableUpper</code>, <code>.NameWords</code>, <code>.PluralWords</code>, <code>.PluralTitle</code>) and <code>@@</code> for backtick struct tags; <code>junkit/scaffold</code> renders them directly, replaces <code>@@</code>, and automatically pads test overview tables.</td><td lang="vi"><code>featureFiles(data, seq)</code> trả về 14 <code>scaffold.File</code>: migration up/down, queries, domain (+ errors, + permission.go), repository, service (+ test, + fakes), dto, handler, router, module.go. Migration up còn chèn bốn permission <code>&lt;plural&gt;:*</code> và cấp cho <code>super_admin</code>; migration down xóa chúng. Router sinh ra gắn <code>middleware.Authenticate</code> được inject lên group và bọc mọi route bằng <code>guard.Can</code>, giống <code>user_router.go</code>. File <code>module.go</code> sinh ra cung cấp permission cho Fx group <code>permissions</code>, đăng ký nhãn của chúng ("View order items") và có marker <code>// COMMANDS</code>. Template dùng cú pháp <code>text/template</code> tiêu chuẩn với các trường của <code>FeatureData</code> (<code>.PascalPlural</code>, <code>.TableUpper</code>, <code>.NameWords</code>, <code>.PluralWords</code>, <code>.PluralTitle</code>) và <code>@@</code> cho struct tag; <code>junkit/scaffold</code> tự render, thay <code>@@</code> và tự canh lề bảng test overview.</td></tr>
+      <tr><td>cmd/scaffold/command.go</td><td lang="en"><code>make command</code>. Validates command name and signature, then passes <code>commandStubTmpl</code> to <code>scaffold.GenerateCommand</code> which writes the file, adds required imports, inserts the <code>fx.Provide(fx.Annotate(…))</code> block after <code>// COMMANDS</code>, and formats with <code>gofmt</code>.</td><td lang="vi"><code>make command</code>. Kiểm tra tên command và signature, rồi truyền <code>commandStubTmpl</code> vào <code>scaffold.GenerateCommand</code> để tự động ghi file, thêm import cần thiết, chèn khối <code>fx.Provide(fx.Annotate(…))</code> sau <code>// COMMANDS</code>, và định dạng bằng <code>gofmt</code>.</td></tr>
       <tr><td>internal/app/fx.go</td><td lang="en">Holds the <code>// FEATURES</code> marker where <code>access.Module,</code>, <code>auth.Module,</code> and <code>user.Module,</code> live.</td><td lang="vi">Chứa marker <code>// FEATURES</code>, nơi có <code>access.Module,</code>, <code>auth.Module,</code> và <code>user.Module,</code>.</td></tr>
       <tr><td>internal/console/commands/module.go</td><td lang="en">Holds the <code>// COMMANDS</code> marker for global commands.</td><td lang="vi">Chứa marker <code>// COMMANDS</code> cho các command global.</td></tr>
     </table></div>
@@ -329,7 +380,7 @@ type File struct {
       <div class="jd-ex c-red" style="cursor:default"><span class="n">2</span><span class="w"><span lang="en">Module must be set</span><span lang="vi">Phải đặt Module</span></span><span class="x" lang="en">The import goes after the <b>last line anywhere in the file</b> containing <code>Module + "/"</code>. With an empty Module that is any line with a <code>/</code> — such as the <code>// FEATURES</code> comment.</span><span class="x" lang="vi">Import được chèn sau <b>dòng cuối cùng trong cả file</b> chứa <code>Module + "/"</code>. Nếu Module rỗng thì đó là bất kỳ dòng nào có <code>/</code> — kể cả comment <code>// FEATURES</code>.</span></div>
       <div class="jd-ex c-red" style="cursor:default"><span class="n">3</span><span class="w"><span lang="en">Markers are substrings</span><span lang="vi">Marker là chuỗi con</span></span><span class="x" lang="en">The first line <i>containing</i> the marker wins. Pick a unique marker: <code>// USER</code> would also match a line <code>// USERS</code> above it.</span><span class="x" lang="vi">Dòng đầu tiên <i>chứa</i> marker sẽ được chọn. Hãy chọn marker duy nhất: <code>// USER</code> cũng sẽ khớp với dòng <code>// USERS</code> nằm phía trên.</span></div>
       <div class="jd-ex c-red" style="cursor:default"><span class="n">4</span><span class="w"><span lang="en">Remove matches substrings too</span><span lang="vi">Remove cũng khớp chuỗi con</span></span><span class="x" lang="en">Removing <code>product</code> deletes every line containing <code>product.Module,</code> — which also matches <code>order_product.Module,</code>. Check <code>git diff</code> after removing.</span><span class="x" lang="vi">Gỡ <code>product</code> sẽ xóa mọi dòng chứa <code>product.Module,</code> — khớp luôn cả <code>order_product.Module,</code>. Kiểm tra <code>git diff</code> sau khi gỡ.</span></div>
-      <div class="jd-ex c-red" style="cursor:default"><span class="n">5</span><span class="w"><span lang="en"><code>text/template</code>, not <code>html/template</code></span><span lang="vi"><code>text/template</code>, không phải <code>html/template</code></span></span><span class="x" lang="en">Nothing is escaped. A Go raw-string template cannot contain a backtick, so Jungo writes <code>@@</code> for each struct-tag backtick and its <code>fill</code> function replaces it before calling <code>Generate</code> (<code>cmd/scaffold/templates.go</code>). Do the same in your own generator.</span><span class="x" lang="vi">Không có gì được escape. Template là raw string của Go không chứa được backtick, nên Jungo viết <code>@@</code> cho mỗi backtick của struct tag và hàm <code>fill</code> thay nó trước khi gọi <code>Generate</code> (<code>cmd/scaffold/templates.go</code>). Generator của bạn cũng làm tương tự.</span></div>
+      <div class="jd-ex c-red" style="cursor:default"><span class="n">5</span><span class="w"><span lang="en"><code>text/template</code>, not <code>html/template</code></span><span lang="vi"><code>text/template</code>, không phải <code>html/template</code></span></span><span class="x" lang="en">Nothing is escaped. A Go raw-string template cannot contain a backtick; write <code>@@</code> for each struct-tag backtick (or use the built-in <code>{{ backtick }}</code> or <code>{{ tag "..." }}</code> helper functions) — scaffold replaces <code>@@</code> automatically before writing.</span><span class="x" lang="vi">Không có gì được escape. Template là raw string của Go không chứa được backtick; hãy viết <code>@@</code> cho mỗi backtick của struct tag (hoặc dùng hàm helper có sẵn <code>{{ backtick }}</code> / <code>{{ tag "..." }}</code>) — scaffold sẽ tự động chuyển <code>@@</code> thành backtick trước khi ghi.</span></div>
       <div class="jd-ex c-red" style="cursor:default"><span class="n">6</span><span class="w"><span lang="en">gofmt is optional</span><span lang="vi">gofmt là tuỳ chọn</span></span><span class="x" lang="en">Missing <code>gofmt</code> only prints a warning; the inserted lines then keep their hard-coded tab indentation.</span><span class="x" lang="vi">Thiếu <code>gofmt</code> chỉ in cảnh báo; khi đó các dòng được chèn giữ nguyên thụt lề bằng tab cố định.</span></div>
       <div class="jd-ex c-red" style="cursor:default"><span class="n">7</span><span class="w"><span lang="en">Jungo: remove ignores <code>TABLE</code></span><span lang="vi">Jungo: remove bỏ qua <code>TABLE</code></span></span><span class="x" lang="en"><code>make feature-remove</code> passes no <code>TABLE</code>, so for a feature created with <code>TABLE=custom</code> the printed migration files fall back to <code>NNNNNN_&lt;plural&gt;…</code> placeholders and step 3 names the default model. Find the real migration files yourself.</span><span class="x" lang="vi"><code>make feature-remove</code> không truyền <code>TABLE</code>, nên với feature tạo bằng <code>TABLE=custom</code>, danh sách file migration được in ra quay về placeholder <code>NNNNNN_&lt;plural&gt;…</code> và bước 3 ghi tên model mặc định. Hãy tự tìm file migration thật.</span></div>
     </div>
@@ -360,7 +411,22 @@ document.addEventListener("jd:ready", function () {
   }
   function featureData(name, module, table) {
     var plural = pluralize(name); table = table || plural;
-    return { Name: name, Pascal: pascal(name), Camel: camel(name), Plural: plural, Table: table, Model: pascal(singularize(table)), Module: module };
+    var nameWords = name.replace(/_/g, " ");
+    var pluralWords = plural.replace(/_/g, " ");
+    return {
+      Name: name,
+      Pascal: pascal(name),
+      Camel: camel(name),
+      Plural: plural,
+      PascalPlural: pascal(plural),
+      Table: table,
+      TableUpper: table.toUpperCase(),
+      NameWords: upperFirst(nameWords),
+      PluralWords: pluralWords,
+      PluralTitle: upperFirst(pluralWords),
+      Model: pascal(singularize(table)),
+      Module: module
+    };
   }
   function addImport(lines, module, importPath) {
     var anchor = -1;
