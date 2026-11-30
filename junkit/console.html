@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Junkit console · Jundoc</title>
   <meta name="description"
-    content="junkit/console: colored status lines on stdout for CLI tools, generators and bootstrap code.">
+    content="junkit/console: colored status lines, interactive prompts, and terminal UI formatting for CLI tools, generators, setup wizards, and bootstrap code.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -26,10 +26,10 @@
         style="background:radial-gradient(1000px 380px at 0% 0%, rgba(45,212,191,.42), transparent 60%),linear-gradient(135deg,#0f172a,#334155 55%,#0f766e)">
         <div class="jd-eyebrow">Junkit · console</div>
         <h1>console</h1>
-        <p lang="en">Colored, one-line status messages on stdout for CLI tools, code generators and <code>main</code>
+        <p lang="en">Colored status messages, interactive prompts, and terminal UI formatting for CLI tools, code generators, setup wizards, and <code>main</code>
           bootstrap — not for request-time logging (use <a href="logger.html" style="color:inherit">logger</a> for
           that).</p>
-        <p lang="vi">In các dòng trạng thái có màu ra stdout cho công cụ CLI, trình sinh code và phần khởi động trong
+        <p lang="vi">In các dòng trạng thái có màu, câu hỏi tương tác (prompt), và định dạng giao diện terminal cho công cụ CLI, trình sinh code, wizard cài đặt và phần khởi động trong
           <code>main</code> — không dùng để log khi xử lý request (hãy dùng <a href="logger.html"
             style="color:inherit">logger</a>).</p>
         <div class="jd-chips">
@@ -45,12 +45,8 @@
           <span class="jd-badge">1</span>
           <div>
             <h2><span lang="en">What it does</span><span lang="vi">Nó làm gì</span></h2>
-            <p class="jd-sub" lang="en">Five functions, each printing one colored line to stdout. Each one changes only
-              the <b>first character of the format</b> (never the arguments); <code>Fatalf</code> then exits. The
-              <a href="#setup">table in Setup</a> lists every prefix and color.</p>
-            <p class="jd-sub" lang="vi">Năm hàm, mỗi hàm in một dòng có màu ra stdout. Mỗi hàm chỉ đổi <b>ký tự đầu
-              tiên của format</b> (không bao giờ đổi tham số); <code>Fatalf</code> sau đó thoát. <a href="#setup">Bảng ở
-              Cài đặt</a> liệt kê mọi tiền tố và màu.</p>
+            <p class="jd-sub" lang="en">Status messaging and terminal interaction: <b>formatted status lines</b> (<code>Successf</code>, <code>Infof</code>, <code>Warnf</code>, <code>Fatalf</code>, <code>Stepf</code>), <b>modern status lines</b> (<code>Success</code>, <code>Info</code>, <code>Warn</code>, <code>Error</code>), <b>interactive prompts</b> (<code>Prompt</code>, <code>Password</code>, <code>Confirm</code>, <code>Select</code>), and <b>UI decorators</b> (<code>Box</code>, <code>Section</code>). For testing or customized I/O, <code>New(...)</code> builds isolated <code>Terminal</code> instances.</p>
+            <p class="jd-sub" lang="vi">Thông báo trạng thái và tương tác terminal: <b>dòng trạng thái định dạng</b> (<code>Successf</code>, <code>Infof</code>, <code>Warnf</code>, <code>Fatalf</code>, <code>Stepf</code>), <b>dòng trạng thái hiện đại</b> (<code>Success</code>, <code>Info</code>, <code>Warn</code>, <code>Error</code>), <b>câu hỏi tương tác</b> (<code>Prompt</code>, <code>Password</code>, <code>Confirm</code>, <code>Select</code>), và <b>khung trang trí</b> (<code>Box</code>, <code>Section</code>). Khi cần test hoặc tùy biến I/O, hàm <code>New(...)</code> hỗ trợ tạo instance <code>Terminal</code> biệt lập.</p>
           </div>
         </div>
       </section>
@@ -73,7 +69,15 @@
 import "github.com/jun-develop/junkit/console"
 
 func main() {
+    // Status line
     console.Infof("starting migration for %s", "users")
+
+    // Interactive prompt
+    name, err := console.Prompt("App name", "jungo")
+    if ok, _ := console.Confirm("Proceed with setup?", true); ok {
+        console.Success("configured %s successfully", name)
+        console.Box("SUMMARY", []string{"App: " + name, "Status: Ready"})
+    }
 }
 </pre>
         </div>
@@ -166,7 +170,7 @@ func main() {
     }
 
     console.Successf("feature %q generated", name)
-    console.Infof("next: make migrate-up")
+    console.Infof("next: task migrate-up")
 }
 
 func generate(name string) error {
@@ -183,7 +187,7 @@ func generate(name string) error {
                 <pre><span style="font-weight:800;color:#fff">🏗️ Generating feature product</span>
 <span style="color:#facc15">⚠️  Warning: no .env file, using defaults</span>
 <span style="color:#4ade80"> ✅ Feature "product" generated</span>
-<span style="color:#22d3ee">⚡ Next: make migrate-up</span>
+<span style="color:#22d3ee">⚡ Next: task migrate-up</span>
 
 <span lang="en"># or, if the template is missing:</span><span lang="vi"># hoặc, nếu thiếu template:</span>
 <span style="color:#f87171">⛔ Error: generate "product": template "product": open templates/feature.tmpl: no such file or directory</span></pre>
@@ -316,6 +320,123 @@ func generate(name string) error {
               nguyên văn (chuỗi bất kỳ).</p>
           </div>
         </div>
+
+        <h3 style="margin-top:28px"><span lang="en">Modern Status Lines</span><span lang="vi">Dòng trạng thái hiện đại</span></h3>
+        <p class="jd-sub" lang="en">Standard formatted status lines using the default terminal with universal iconography and automatic TTY detection.</p>
+        <p class="jd-sub" lang="vi">Các dòng trạng thái định dạng chuẩn dùng terminal mặc định với bộ icon trực quan và tự nhận diện TTY.</p>
+        <div class="jd-syms">
+          <div class="jd-sym c-green">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Success</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">func Success(format string, a ...any)</pre>
+            </div>
+            <p lang="en">Prints a green success message prefixed with <code>✔</code> (or <code>[OK]</code> without color).</p>
+            <p lang="vi">In thông báo thành công màu xanh lá kèm tiền tố <code>✔</code> (hoặc <code>[OK]</code> khi không có màu).</p>
+          </div>
+          <div class="jd-sym c-blue">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Info</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">func Info(format string, a ...any)</pre>
+            </div>
+            <p lang="en">Prints a styled informational message prefixed with <code>›</code> (or <code>></code> without color).</p>
+            <p lang="vi">In thông báo thông tin màu xanh lơ kèm tiền tố <code>›</code> (hoặc <code>></code> khi không có màu).</p>
+          </div>
+          <div class="jd-sym c-orange">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Warn</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">func Warn(format string, a ...any)</pre>
+            </div>
+            <p lang="en">Prints a yellow warning message to stderr prefixed with <code>⚠</code> (or <code>[!]</code> without color).</p>
+            <p lang="vi">In cảnh báo màu vàng ra stderr kèm tiền tố <code>⚠</code> (hoặc <code>[!]</code> khi không có màu).</p>
+          </div>
+          <div class="jd-sym c-red">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Error</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">func Error(format string, a ...any)</pre>
+            </div>
+            <p lang="en">Prints a red error message to stderr prefixed with <code>✖</code> (or <code>[X]</code> without color). Does not exit.</p>
+            <p lang="vi">In lỗi màu đỏ ra stderr kèm tiền tố <code>✖</code> (hoặc <code>[X]</code> khi không có màu). Không tự động thoát (không exit).</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:28px"><span lang="en">Interactive Prompts</span><span lang="vi">Câu hỏi tương tác</span></h3>
+        <p class="jd-sub" lang="en">Ask questions, request sensitive credentials, and prompt yes/no or multi-choice options.</p>
+        <p class="jd-sub" lang="vi">Hỏi thông tin, nhập mật khẩu an toàn, xác nhận có/không hoặc chọn từ danh sách.</p>
+        <div class="jd-syms">
+          <div class="jd-sym c-purple">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Prompt</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">func Prompt(question, defaultValue string) (string, error)</pre>
+            </div>
+            <p lang="en">Displays question with default value hint. Returns user input or <code>defaultValue</code> when empty.</p>
+            <p lang="vi">Hiển thị câu hỏi kèm gợi ý mặc định. Trả về nội dung người dùng nhập hoặc <code>defaultValue</code> nếu để trống.</p>
+          </div>
+          <div class="jd-sym c-purple">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Password</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">func Password(question, defaultValue string) (string, error)</pre>
+            </div>
+            <p lang="en">Prompts for sensitive input without echoing characters to the terminal (disables terminal echo via stty where available).</p>
+            <p lang="vi">Nhập dữ liệu nhạy cảm không hiển thị ký tự lên màn hình (tự động tắt echo qua stty trên terminal tương thích).</p>
+          </div>
+          <div class="jd-sym c-purple">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Confirm</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">func Confirm(question string, defaultYes bool) (bool, error)</pre>
+            </div>
+            <p lang="en">Prompts a yes/no confirmation with <code>[Y/n]</code> or <code>[y/N]</code>. Returns true for 'y' or 'yes'.</p>
+            <p lang="vi">Hỏi xác nhận Có/Không với gợi ý <code>[Y/n]</code> hoặc <code>[y/N]</code>. Trả về true nếu người dùng chọn 'y' hoặc 'yes'.</p>
+          </div>
+          <div class="jd-sym c-purple">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Select</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">func Select(question string, options []string, defaultOption string) (string, error)</pre>
+            </div>
+            <p lang="en">Prompts the user to pick an option from a list. Validates input case-insensitively and retries on invalid choice.</p>
+            <p lang="vi">Cho phép người dùng chọn một giá trị từ danh sách tùy chọn. Kiểm tra không phân biệt hoa thường và tự động hỏi lại nếu nhập sai.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:28px"><span lang="en">Terminal Decorations</span><span lang="vi">Giao diện trang trí</span></h3>
+        <div class="jd-syms">
+          <div class="jd-sym c-blue">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Section</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">func Section(title string)</pre>
+            </div>
+            <p lang="en">Prints an aligned horizontal section divider line with a centered title.</p>
+            <p lang="vi">In đường kẻ ngang chia phần giao diện với tiêu đề nổi bật ở giữa.</p>
+          </div>
+          <div class="jd-sym c-blue">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Box</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">func Box(title string, lines []string)</pre>
+            </div>
+            <p lang="en">Renders an aligned border box containing title and formatted content lines.</p>
+            <p lang="vi">Vẽ một khung viền gọn gàng hiển thị tiêu đề và các dòng thông tin tóm tắt.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:28px"><span lang="en">Terminal Instance & Options</span><span lang="vi">Instance Terminal & Tùy chọn</span></h3>
+        <div class="jd-syms">
+          <div class="jd-sym c-purple">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">New</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">func New(opts ...Option) *Terminal</pre>
+            </div>
+            <p lang="en">Creates an isolated <code>Terminal</code> instance. Configurable via <code>WithInput</code>, <code>WithOutput</code>, <code>WithErrorOutput</code>, <code>WithColor</code>.</p>
+            <p lang="vi">Tạo instance <code>Terminal</code> độc lập, cấu hình được luồng I/O qua <code>WithInput</code>, <code>WithOutput</code>, <code>WithErrorOutput</code>, <code>WithColor</code>.</p>
+          </div>
+          <div class="jd-sym c-purple">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Default / SetDefault</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">func Default() *Terminal
+func SetDefault(t *Terminal)</pre>
+            </div>
+            <p lang="en">Gets or replaces the global package-level Terminal instance used by package-level functions.</p>
+            <p lang="vi">Lấy hoặc thay thế instance Terminal mặc định toàn cục dùng bởi các hàm ở cấp package.</p>
+          </div>
+        </div>
       </section>
 
       <!-- ============================================================ 6. IN JUNGO -->
@@ -363,24 +484,23 @@ func generate(name string) error {
               <td><code>auth:cleanup-tokens</code> → <code>Successf("Deleted %d auth tokens expired or revoked before %s", …)</code></td>
             </tr>
             <tr>
+              <td>cmd/init/main.go · helpers.go</td>
+              <td lang="en"><code>task app-init</code> / <code>go run ./cmd/init</code>: Uses <code>console.New</code> to instantiate an interactive terminal. Prompts for app name, ports, credentials (<code>Prompt</code>, <code>Password</code>), asks confirmations (<code>Confirm</code>), environment selection (<code>Select</code>), and formats sections/boxes (<code>Section</code>, <code>Box</code>), including the safe two-phase Configuration Review box before applying changes.</td>
+              <td lang="vi"><code>task app-init</code> / <code>go run ./cmd/init</code>: Dùng <code>console.New</code> tạo terminal tương tác. Thu thập tên app, port, thông tin đăng nhập (<code>Prompt</code>, <code>Password</code>), hỏi xác nhận (<code>Confirm</code>), chọn môi trường (<code>Select</code>), và vẽ giao diện (<code>Section</code>, <code>Box</code>), bao gồm bảng Configuration Review an toàn 2 giai đoạn trước khi áp dụng thay đổi.</td>
+            </tr>
+            <tr>
               <td>cmd/scaffold/main.go · command.go</td>
-              <td lang="en"><code>make feature</code> / <code>make command</code>: <code>Fatalf</code> for bad input,
-                <code>Infof</code> for next steps, <code>Successf</code> when done, <code>Warnf</code> before the manual
-                DB clean-up on removal. <code>templates.go</code> makes every generated command call
-                <code>console.Infof("TODO: implement {{.Signature}}")</code>.</td>
-              <td lang="vi"><code>make feature</code> / <code>make command</code>: <code>Fatalf</code> khi input sai,
-                <code>Infof</code> cho các bước tiếp theo, <code>Successf</code> khi xong, <code>Warnf</code> trước bước
-                dọn DB thủ công khi xóa. <code>templates.go</code> khiến mọi lệnh được sinh ra gọi
-                <code>console.Infof("TODO: implement {{.Signature}}")</code>.</td>
+              <td lang="en"><code>task feature</code> / <code>task command</code>: Interactive prompts (<code>console.Prompt</code>), styled summary boxes (<code>console.Box</code>), and status messages (<code>Success</code>, <code>Infof</code>, <code>Warnf</code>, <code>Fatalf</code>).</td>
+              <td lang="vi"><code>task feature</code> / <code>task command</code>: Câu hỏi tương tác (<code>console.Prompt</code>), khung tóm tắt (<code>console.Box</code>), và các dòng trạng thái (<code>Success</code>, <code>Infof</code>, <code>Warnf</code>, <code>Fatalf</code>).</td>
             </tr>
           </table>
         </div>
         <div class="jd-term" data-copy="commands" style="margin-top:14px">
           <div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
           <pre data-hl="bash">
-$ make console CMD="health:check"
+$ task console CMD="health:check"
 #  ✅ Database reachable, &lt;n&gt; user(s)
-$ make console CMD="nope"
+$ task console CMD="nope"
 # ⛔ Error: unknown command "nope" (run without arguments to list available commands)
 </pre>
         </div>

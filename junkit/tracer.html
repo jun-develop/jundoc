@@ -866,13 +866,13 @@ type IssueData struct {
                 <code>QueryValue</code>, <code>AUTH_INTERNAL_SECRET</code> → <code>Secret</code> (the same secret as
                 <code>/api/internal/auth/*</code>). None has a built-in default and any empty one disables the
                 dashboard. <code>.env.example</code> ships <code>TRACER_DEBUG_KEY=t_debug</code> with an empty value;
-                <code>deploy/app-init.sh</code> writes a random 4-digit value. Use a different value per
+                <code>task app-init</code> writes a random 4-digit value. Use a different value per
                 environment.</td>
               <td lang="vi"><code>TRACER_DEBUG_KEY</code> → <code>QueryKey</code>, <code>TRACER_DEBUG_VALUE</code> →
                 <code>QueryValue</code>, <code>AUTH_INTERNAL_SECRET</code> → <code>Secret</code> (cùng secret với
                 <code>/api/internal/auth/*</code>). Không cái nào có giá trị mặc định và chỉ cần một cái rỗng là tắt
                 dashboard. <code>.env.example</code> đặt sẵn <code>TRACER_DEBUG_KEY=t_debug</code> với value để trống;
-                <code>deploy/app-init.sh</code> ghi một giá trị ngẫu nhiên 4 chữ số. Mỗi môi trường nên dùng giá trị
+                <code>task app-init</code> ghi một giá trị ngẫu nhiên 4 chữ số. Mỗi môi trường nên dùng giá trị
                 khác nhau.</td>
             </tr>
             <tr>

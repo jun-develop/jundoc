@@ -47,7 +47,7 @@
       <span lang="en">One-off jobs, same services</span><span lang="vi">Tác vụ nền, chung service</span></a>
     <a class="jd-quick c-purple" href="#cheat"><span class="num">⌘</span>
       <b lang="en">Cheat sheet</b><b lang="vi">Tra cứu nhanh</b>
-      <span lang="en">Every make command</span><span lang="vi">Bảng tra cứu lệnh make</span></a>
+      <span lang="en">Every task command</span><span lang="vi">Bảng tra cứu lệnh task</span></a>
   </nav>
 
   <!-- ============================================================ 1. RUN -->
@@ -65,14 +65,14 @@
     <h3 style="margin-top:22px"><span lang="en">1 · What you need</span><span lang="vi">1 · Cần cài những gì</span></h3>
     <div class="jd-tablewrap"><table class="jd-params is-prose">
       <tr><th><span lang="en">Tool</span><span lang="vi">Công cụ</span></th><th><span lang="en">Used for</span><span lang="vi">Dùng để làm gì</span></th></tr>
-      <tr><td>Docker Desktop</td><td><span lang="en">Runs the API, PostgreSQL and Redis in containers. It must be <b>open</b> before you run <code>make app-dev-bg</code>.</span><span lang="vi">Chạy API, PostgreSQL, Redis trong container. Phải <b>mở sẵn</b> Docker Desktop trước khi chạy <code>make app-dev-bg</code>.</span></td></tr>
-      <tr><td><span lang="en">Go (latest)</span><span lang="vi">Go (mới nhất)</span></td><td><span lang="en"><code>make feature</code> / <code>make command</code> run the scaffold on your machine; also needed for your editor's Go support. Minimum 1.27.4.</span><span lang="vi"><code>make feature</code> / <code>make command</code> chạy scaffold trên máy bạn; editor cũng cần Go để gợi ý code. Tối thiểu 1.27.4.</span></td></tr>
-      <tr><td>git</td><td><span lang="en">Cloning the repo. On Windows it also brings <b>Git Bash</b>, where you run every <code>make</code> command.</span><span lang="vi">Clone repo. Trên Windows nó còn cài kèm <b>Git Bash</b> — nơi bạn chạy mọi lệnh <code>make</code>.</span></td></tr>
-      <tr><td>make</td><td><span lang="en">Runs every <code>make …</code> command in this guide.</span><span lang="vi">Chạy mọi lệnh <code>make …</code> trong hướng dẫn này.</span></td></tr>
-      <tr><td>migrate</td><td><span lang="en">(golang-migrate) <code>make migrate-up</code>, <code>migrate-down</code>, <code>migrate-create</code>. Runs from your machine against the Postgres inside Docker.</span><span lang="vi">(golang-migrate) <code>make migrate-up</code>, <code>migrate-down</code>, <code>migrate-create</code>. Chạy từ máy bạn vào Postgres trong Docker.</span></td></tr>
-      <tr><td>psql</td><td><span lang="en">PostgreSQL client. <code>make migrate-up</code> uses it to apply SQL functions and load demo users.</span><span lang="vi">PostgreSQL client. <code>make migrate-up</code> dùng nó để nạp SQL function và nạp user demo.</span></td></tr>
+      <tr><td>Docker Desktop</td><td><span lang="en">Runs the API, PostgreSQL and Redis in containers. It must be <b>open</b> before you run <code>task app-dev-bg</code>.</span><span lang="vi">Chạy API, PostgreSQL, Redis trong container. Phải <b>mở sẵn</b> Docker Desktop trước khi chạy <code>task app-dev-bg</code>.</span></td></tr>
+      <tr><td><span lang="en">Go (latest)</span><span lang="vi">Go (mới nhất)</span></td><td><span lang="en"><code>task feature</code> / <code>task command</code> run the scaffold on your machine; also needed for your editor's Go support. Minimum 1.27.4.</span><span lang="vi"><code>task feature</code> / <code>task command</code> chạy scaffold trên máy bạn; editor cũng cần Go để gợi ý code. Tối thiểu 1.27.4.</span></td></tr>
+      <tr><td>git</td><td><span lang="en">Cloning the repo.</span><span lang="vi">Clone repo.</span></td></tr>
+      <tr><td>task</td><td><span lang="en">Task runner (<a href="https://taskfile.dev" target="_blank" rel="noopener">go-task</a>). Runs every <code>task …</code> command in this guide. Can be installed via brew/scoop or automatically during <code>task app-init</code>.</span><span lang="vi">Task runner (<a href="https://taskfile.dev" target="_blank" rel="noopener">go-task</a>). Chạy mọi lệnh <code>task …</code> trong hướng dẫn này. Có thể cài qua brew/scoop hoặc tự động khi chạy <code>task app-init</code>.</span></td></tr>
+      <tr><td>migrate</td><td><span lang="en">(golang-migrate) <code>task migrate-up</code>, <code>migrate-down</code>, <code>migrate-create</code>. Runs from your machine against the Postgres inside Docker.</span><span lang="vi">(golang-migrate) <code>task migrate-up</code>, <code>migrate-down</code>, <code>migrate-create</code>. Chạy từ máy bạn vào Postgres trong Docker.</span></td></tr>
+      <tr><td>psql</td><td><span lang="en">PostgreSQL client. <code>task migrate-up</code> uses it to apply SQL functions and load demo users.</span><span lang="vi">PostgreSQL client. <code>task migrate-up</code> dùng nó để nạp SQL function và nạp user demo.</span></td></tr>
       <tr><td>jq</td><td><span lang="en">Pretty-prints JSON in the <code>curl … | jq</code> examples. Those examples also read <code>$API_SERVER_PORT</code> and other values from <code>.env</code>, so load it into your shell first: <code>set -a; source .env; set +a</code>.</span><span lang="vi">Định dạng JSON cho dễ đọc trong các ví dụ <code>curl … | jq</code>. Các ví dụ đó còn đọc <code>$API_SERVER_PORT</code> và các giá trị khác trong <code>.env</code>, nên hãy nạp file này vào shell trước: <code>set -a; source .env; set +a</code>.</span></td></tr>
-      <tr><td>sqlc</td><td><span lang="en"><code>make sqlc</code> — generates Go code from <code>.sql</code> queries. Needed after <code>make feature</code> or any query change.</span><span lang="vi"><code>make sqlc</code> — sinh code Go từ câu query <code>.sql</code>. Cần sau mỗi lần <code>make feature</code> hoặc sửa query.</span></td></tr>
+      <tr><td>sqlc</td><td><span lang="en"><code>task sqlc</code> — generates Go code from <code>.sql</code> queries. Needed after <code>task feature</code> or any query change.</span><span lang="vi"><code>task sqlc</code> — sinh code Go từ câu query <code>.sql</code>. Cần sau mỗi lần <code>task feature</code> hoặc sửa query.</span></td></tr>
     </table></div>
 
     <!-- ---------- 2 · install -->
@@ -89,14 +89,14 @@
 # 0. Homebrew — skip if `brew --version` already works
 $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# 1. git + make (Apple Command Line Tools) — skip if it says "already installed"
+# 1. git (Apple Command Line Tools) — skip if it says "already installed"
 $ xcode-select --install
 
 # 2. Docker Desktop — then open Docker from Applications, wait for "Engine running"
 $ brew install --cask docker-desktop
 
-# 3. Go (latest)
-$ brew install go
+# 3. Go (latest) + go-task (task runner)
+$ brew install go go-task
 
 # 4. migrate + sqlc + psql (libpq = psql client only, no server)
 $ brew install golang-migrate sqlc libpq
@@ -109,14 +109,14 @@ $ brew link --force libpq
 # 0. Homebrew — bỏ qua nếu `brew --version` đã chạy được
 $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# 1. git + make (Apple Command Line Tools) — bỏ qua nếu báo "already installed"
+# 1. git (Apple Command Line Tools) — bỏ qua nếu báo "already installed"
 $ xcode-select --install
 
 # 2. Docker Desktop — cài xong mở Docker trong Applications, chờ "Engine running"
 $ brew install --cask docker-desktop
 
-# 3. Go (bản mới nhất)
-$ brew install go
+# 3. Go (bản mới nhất) + go-task (task runner)
+$ brew install go go-task
 
 # 4. migrate + sqlc + psql (libpq = chỉ có psql client, không cài server)
 $ brew install golang-migrate sqlc libpq
@@ -132,8 +132,8 @@ $ brew link --force libpq
 $ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 $ Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
 
-# 1. git (comes with Git Bash) + make
-$ scoop install git make
+# 1. git + task
+$ scoop install git task
 
 # 2. Go (latest)
 $ scoop install go
@@ -152,8 +152,8 @@ $ winget install -e --id Docker.DockerDesktop
 $ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 $ Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
 
-# 1. git (cài kèm Git Bash) + make
-$ scoop install git make
+# 1. git + task
+$ scoop install git task
 
 # 2. Go (bản mới nhất)
 $ scoop install go
@@ -165,8 +165,8 @@ $ scoop install migrate sqlc postgresql
 $ winget install -e --id Docker.DockerDesktop
 </pre>
         </div>
-        <p class="jd-hint" style="margin-top:12px" lang="en"><b>Windows:</b> run every command from step 3 on in <b>Git Bash</b> (Start menu) — not PowerShell or CMD. The Makefile and <code>make app-init</code> are bash scripts. In step 3, clone with <code>git clone -c core.autocrlf=false …</code> so they keep Unix line endings.</p>
-        <p class="jd-hint" style="margin-top:12px" lang="vi"><b>Windows:</b> từ bước 3 trở đi chạy mọi lệnh trong <b>Git Bash</b> (Start menu) — không dùng PowerShell hay CMD. Makefile và <code>make app-init</code> là script bash. Ở bước 3, clone bằng <code>git clone -c core.autocrlf=false …</code> để chúng giữ kiểu xuống dòng Unix.</p>
+        <p class="jd-hint" style="margin-top:12px" lang="en"><b>Windows:</b> run commands in <b>Git Bash</b> (Start menu) or PowerShell. Note that <code>task app-init</code> is powered by a cross-platform Go tool (<code>go run ./cmd/init</code>). In step 3, clone with <code>git clone -c core.autocrlf=false …</code> to keep Unix line endings for shell scripts.</p>
+        <p class="jd-hint" style="margin-top:12px" lang="vi"><b>Windows:</b> chạy các lệnh trong <b>Git Bash</b> (Start menu) hoặc PowerShell. Lưu ý lệnh <code>task app-init</code> được chạy bằng công cụ Go đa nền tảng (<code>go run ./cmd/init</code>). Ở bước 3, clone bằng <code>git clone -c core.autocrlf=false …</code> để giữ kiểu xuống dòng Unix cho các script shell.</p>
       </div>
     </div>
 
@@ -180,7 +180,7 @@ $ docker --version
 $ docker compose version
 $ go version
 $ git --version
-$ make --version
+$ task --version
 $ migrate -version
 $ psql --version
 $ sqlc version
@@ -194,7 +194,7 @@ $ docker --version
 $ docker compose version
 $ go version
 $ git --version
-$ make --version
+$ task --version
 $ migrate -version
 $ psql --version
 $ sqlc version
@@ -244,33 +244,33 @@ $ cd jungo
       {"from":"s3","to":"s4","color":"blue"}]'>
       <div class="jd-node is-tint c-blue" data-node="s1">
         <span class="k"><span lang="en">Step 1</span><span lang="vi">Bước 1</span></span>
-        <span class="t mono">make app-init</span>
-        <div class="d" lang="en">Asks for app name, DB name/user/password, ports and a CI provider — press <b>Enter</b> to keep each default. Creates <code>.env</code> with auth secrets, writes a release CI workflow (GitHub or GitLab, unless you pick none), warns if <code>migrate</code>, <code>psql</code> or <code>sqlc</code> is missing, and <b>deletes <code>.git</code> and starts a fresh repository</b> (no commits). Run it once, on a fresh clone.</div>
-        <div class="d" lang="vi">Hỏi tên app, tên/user/mật khẩu DB, port và nhà cung cấp CI — cứ nhấn <b>Enter</b> để giữ giá trị mặc định. Tạo file <code>.env</code> kèm auth secret, ghi một workflow CI cho release (GitHub hoặc GitLab, trừ khi chọn none), cảnh báo nếu thiếu <code>migrate</code>, <code>psql</code> hay <code>sqlc</code>, và <b>xóa <code>.git</code> rồi tạo repository mới</b> (chưa có commit). Chỉ chạy một lần, trên bản clone mới.</div>
+        <span class="t mono">task app-init</span>
+        <div class="d" lang="en">Interactive pure-Go setup wizard (<code>go run ./cmd/init</code>). Prompts for app name, DB credentials, ports, release CI provider, Git history reset, and Git hooks. Displays a <b>Configuration Review box for final confirmation</b> before applying any changes. Generates <code>.env</code> (0600) with cryptographic secrets, CI workflows, preflight CLI checks, and configures <b>Git hooks (<code>.githooks/</code> for Conventional Commits &amp; pre-push tests)</b>. Run once on a fresh clone.</div>
+        <div class="d" lang="vi">Wizard khởi tạo tương tác bằng Go thuần (<code>go run ./cmd/init</code>). Thu thập tên app, thông tin DB, port, release CI, lựa chọn reset Git và cài Git hooks. Hiển thị <b>bảng Configuration Review để xác nhận lần cuối</b> trước khi thực thi bất kỳ thay đổi nào. Tự động sinh <code>.env</code> (0600) với auth secret mã hóa an toàn, workflow CI, kiểm tra công cụ CLI, và cài đặt <b>Git hooks (<code>.githooks/</code> chuẩn Conventional Commits &amp; pre-push test)</b>. Chỉ chạy một lần trên bản clone mới.</div>
       </div>
       <div class="jd-node is-tint c-blue" data-node="s2">
         <span class="k"><span lang="en">Step 2</span><span lang="vi">Bước 2</span></span>
-        <span class="t mono">make app-dev-bg</span>
+        <span class="t mono">task app-dev-bg</span>
         <div class="d" lang="en">Docker Desktop must be open. Builds and starts API + PostgreSQL in the background; it returns once PostgreSQL is healthy. <b>The API is not ready yet</b>.</div>
         <div class="d" lang="vi">Docker Desktop phải đang mở. Build và chạy API + PostgreSQL ở chế độ nền; lệnh kết thúc khi PostgreSQL đã sẵn sàng. <b>API thì chưa sẵn sàng</b>.</div>
       </div>
       <div class="jd-node is-tint c-blue" data-node="s3">
         <span class="k"><span lang="en">Step 3</span><span lang="vi">Bước 3</span></span>
-        <span class="t mono">make migrate-up</span>
+        <span class="t mono">task migrate-up</span>
         <div class="d" lang="en">Creates tables, permissions, SQL functions and loads demo users (admin, manager, member, user). Run it now: the API refuses to start until the permissions it uses are in the database.</div>
         <div class="d" lang="vi">Tạo bảng, permission, SQL function và nạp user demo (admin, manager, member, user). Chạy ngay bây giờ: API không chịu khởi động cho tới khi các permission nó dùng có trong database.</div>
       </div>
       <div class="jd-node is-tint c-orange" data-node="s4">
         <span class="k"><span lang="en">Step 4 · wait</span><span lang="vi">Bước 4 · chờ</span></span>
-        <span class="t mono">make app-logs</span>
+        <span class="t mono">task app-logs</span>
         <div class="d" lang="en">Watch the logs until you see <code>server: starting</code>, then press <b>Ctrl+C</b> (it only closes the log view). The API listens on <code>localhost:$API_SERVER_PORT</code> — the port you chose in <code>app-init</code> (default 8080); every example in these docs uses it.</div>
         <div class="d" lang="vi">Theo dõi log đến khi thấy dòng <code>server: starting</code>, rồi nhấn <b>Ctrl+C</b> (chỉ thoát màn hình log). API lắng nghe ở <code>localhost:$API_SERVER_PORT</code> — port bạn chọn ở <code>app-init</code> (mặc định 8080); mọi ví dụ trong tài liệu đều dùng biến này.</div>
       </div>
     </div>
     <div class="jd-callout c-orange" style="margin-top:18px">
       <b lang="en">Important:</b><b lang="vi">Quan trọng:</b>
-      <span lang="en">the first start is slow. The container downloads every Go module and compiles the whole app before it can answer; until <code>server: starting</code> appears, <code>curl</code> hangs or gets "connection refused". Keep watching <code>make app-logs</code> instead of restarting. Later starts are fast, because the modules and build cache stay in Docker volumes. If the app exits (database not migrated yet), Air starts it again 3 seconds later.</span>
-      <span lang="vi">lần chạy đầu rất chậm. Container tải toàn bộ Go module và biên dịch cả app trước khi trả lời được; trước khi thấy <code>server: starting</code>, <code>curl</code> sẽ treo hoặc báo "connection refused". Cứ xem <code>make app-logs</code>, đừng tắt đi chạy lại. Các lần sau nhanh vì module và build cache được giữ trong Docker volume. Nếu app thoát (database chưa migrate), Air chạy lại sau 3 giây.</span>
+      <span lang="en">the first start is slow. The container downloads every Go module and compiles the whole app before it can answer; until <code>server: starting</code> appears, <code>curl</code> hangs or gets "connection refused". Keep watching <code>task app-logs</code> instead of restarting. Later starts are fast, because the modules and build cache stay in Docker volumes. If the app exits (database not migrated yet), Air starts it again 3 seconds later.</span>
+      <span lang="vi">lần chạy đầu rất chậm. Container tải toàn bộ Go module và biên dịch cả app trước khi trả lời được; trước khi thấy <code>server: starting</code>, <code>curl</code> sẽ treo hoặc báo "connection refused". Cứ xem <code>task app-logs</code>, đừng tắt đi chạy lại. Các lần sau nhanh vì module và build cache được giữ trong Docker volume. Nếu app thoát (database chưa migrate), Air chạy lại sau 3 giây.</span>
     </div>
 
     <div class="jd-grid-2" style="margin-top:30px">
@@ -291,13 +291,13 @@ $ cd jungo
           <div class="jd-node is-opt c-muted" data-node="redis">
             <span class="tag"><span lang="en">optional</span><span lang="vi">tùy chọn</span></span>
             <span class="t mono">redis</span>
-            <div class="p">make app-dev WITH=cache</div>
+            <div class="p">task app-dev WITH=cache</div>
             <div class="d"><span lang="en">Only starts Redis — the app uses it once <code>CACHE_REDIS_ENABLED=true</code> (default <code>false</code>: no cache, the app reads the DB).</span><span lang="vi">Chỉ khởi động Redis — app chỉ dùng nó khi đặt <code>CACHE_REDIS_ENABLED=true</code> (mặc định <code>false</code>: không cache, app đọc thẳng DB).</span></div>
           </div>
           <div class="jd-node is-opt c-muted" data-node="mail">
             <span class="tag"><span lang="en">optional</span><span lang="vi">tùy chọn</span></span>
             <span class="t mono">mailpit</span>
-            <div class="p">make app-dev WITH=mail</div>
+            <div class="p">task app-dev WITH=mail</div>
             <div class="d"><span lang="en">Local SMTP server; read the emails at <code>localhost:8025</code>. The app sends to it only with <code>MAIL_DRIVER=smtp</code>, <code>MAIL_SMTP_HOST=mailpit</code>, <code>MAIL_SMTP_PORT=1025</code>, <code>MAIL_SMTP_ALLOW_PLAINTEXT=true</code>. <code>WITH=full</code> starts Redis and Mailpit.</span><span lang="vi">SMTP server local; đọc mail tại <code>localhost:8025</code>. App chỉ gửi tới nó khi đặt <code>MAIL_DRIVER=smtp</code>, <code>MAIL_SMTP_HOST=mailpit</code>, <code>MAIL_SMTP_PORT=1025</code>, <code>MAIL_SMTP_ALLOW_PLAINTEXT=true</code>. <code>WITH=full</code> chạy cả Redis và Mailpit.</span></div>
           </div>
         </div>
@@ -588,8 +588,8 @@ $ curl -s localhost:$API_SERVER_PORT/api/v1/users \
       <span class="jd-badge">3</span>
       <div>
         <h2><span lang="en">Add a feature</span><span lang="vi">Thêm một feature mới</span></h2>
-        <p class="jd-sub" lang="en"><code>make feature NAME=product</code> generates a CRUD feature shaped like <code>internal/features/user</code>, with its migration, queries, permissions and Fx wiring. The full workflow — generate, read every layer, call it, remove it — is on <a href="build-a-feature.html">Build a feature</a>.</p>
-        <p class="jd-sub" lang="vi"><code>make feature NAME=product</code> sinh một feature CRUD theo cấu trúc của <code>internal/features/user</code>, kèm migration, query, permission và đăng ký Fx. Quy trình đầy đủ — sinh, đọc từng tầng, gọi thử, gỡ bỏ — ở trang <a href="build-a-feature.html">Tạo feature</a>.</p>
+        <p class="jd-sub" lang="en"><code>task feature NAME=product</code> generates a CRUD feature shaped like <code>internal/features/user</code>, with its migration, queries, permissions and Fx wiring. The full workflow — generate, read every layer, call it, remove it — is on <a href="build-a-feature.html">Build a feature</a>.</p>
+        <p class="jd-sub" lang="vi"><code>task feature NAME=product</code> sinh một feature CRUD theo cấu trúc của <code>internal/features/user</code>, kèm migration, query, permission và đăng ký Fx. Quy trình đầy đủ — sinh, đọc từng tầng, gọi thử, gỡ bỏ — ở trang <a href="build-a-feature.html">Tạo feature</a>.</p>
       </div>
     </div>
 
@@ -658,7 +658,7 @@ $ curl -s localhost:$API_SERVER_PORT/api/v1/users \
       {"from":"c3","to":"c4","color":"orange"},
       {"from":"c4","to":"c5","color":"orange"}]'>
       <div class="jd-node is-tint c-orange" data-node="c1">
-        <span class="k"><span lang="en">you</span><span lang="vi">bạn</span></span><span class="t mono" style="font-size:14px">make console CMD="health:check"</span>
+        <span class="k"><span lang="en">you</span><span lang="vi">bạn</span></span><span class="t mono" style="font-size:14px">task console CMD="health:check"</span>
         <div class="d" lang="en">Runs inside the running app container (dev: <code>go run ./cmd/console</code>, prod: <code>./console</code>).</div><div class="d" lang="vi">Chạy bên trong container app đang chạy (dev: <code>go run ./cmd/console</code>, prod: <code>./console</code>).</div>
       </div>
       <div class="jd-node is-tint c-orange" data-node="c2">
@@ -686,40 +686,40 @@ $ curl -s localhost:$API_SERVER_PORT/api/v1/users \
           <div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
 <pre data-hl="bash">
 # is the database reachable? (prints the user count)
-$ make console CMD="health:check"
+$ task console CMD="health:check"
 
 # apply the migrations and SQL functions built into the binary
-$ make console CMD="db:migrate"
+$ task console CMD="db:migrate"
 
 # delete expired / revoked tokens — schedule it daily with cron
-$ make console CMD="auth:cleanup-tokens"
+$ task console CMD="auth:cleanup-tokens"
 
 # audit log: delete entries older than 30 days — daily, off-peak
-$ make console CMD="audit:cleanup-logs"
+$ task console CMD="audit:cleanup-logs"
 
 # logs go to storage/logs only; print them with a flag inside CMD
-$ make console CMD="health:check --verbose"   # app logs + executed SQL
-$ make console CMD="health:check --debug"     # everything, Fx events included
+$ task console CMD="health:check --verbose"   # app logs + executed SQL
+$ task console CMD="health:check --debug"     # everything, Fx events included
 </pre>
         </div>
         <div class="jd-term" data-copy="commands" lang="vi">
           <div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
 <pre data-hl="bash">
 # database có kết nối được không? (in ra số user)
-$ make console CMD="health:check"
+$ task console CMD="health:check"
 
 # áp dụng migration và SQL function đóng gói trong binary
-$ make console CMD="db:migrate"
+$ task console CMD="db:migrate"
 
 # xóa token đã hết hạn / bị thu hồi — lên lịch chạy hằng ngày bằng cron
-$ make console CMD="auth:cleanup-tokens"
+$ task console CMD="auth:cleanup-tokens"
 
 # audit log: xóa bản ghi cũ hơn 30 ngày — hằng ngày, giờ thấp điểm
-$ make console CMD="audit:cleanup-logs"
+$ task console CMD="audit:cleanup-logs"
 
 # log chỉ ghi vào storage/logs; muốn in ra màn hình thì thêm cờ vào trong CMD
-$ make console CMD="health:check --verbose"   # log app + SQL đã chạy
-$ make console CMD="health:check --debug"     # in hết, kể cả event Fx
+$ task console CMD="health:check --verbose"   # log app + SQL đã chạy
+$ task console CMD="health:check --debug"     # in hết, kể cả event Fx
 </pre>
         </div>
         <p class="jd-sub" style="margin-top:10px" lang="en">There is no command to create users: outside development the first admin is created with SQL — see <a href="access.html#ops">Permissions &amp; roles</a>.</p>
@@ -731,14 +731,14 @@ $ make console CMD="health:check --debug"     # in hết, kể cả event Fx
           <div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
 <pre data-hl="bash">
 # FEATURE= puts it in features/product/command/ — omit it for a global command
-$ make command NAME=sync_products SIGNATURE=product:sync FEATURE=product
+$ task command NAME=sync_products SIGNATURE=product:sync FEATURE=product
 </pre>
         </div>
         <div class="jd-term" data-copy="commands" lang="vi">
           <div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
 <pre data-hl="bash">
 # FEATURE= đặt command vào features/product/command/ — bỏ đi nếu là command toàn cục
-$ make command NAME=sync_products SIGNATURE=product:sync FEATURE=product
+$ task command NAME=sync_products SIGNATURE=product:sync FEATURE=product
 </pre>
         </div>
         <div class="jd-term" style="margin-top:12px" lang="en">
@@ -783,44 +783,45 @@ func (c *SyncProductsCommand) Run(ctx context.Context, args []string) error {
       <span class="jd-badge">⌘</span>
       <div>
         <h2><span lang="en">Cheat sheet</span><span lang="vi">Tra cứu nhanh</span></h2>
-        <p class="jd-sub" lang="en">Every command you'll use day to day. <code>make help</code> prints the full list.</p>
-        <p class="jd-sub" lang="vi">Mọi lệnh bạn dùng hằng ngày. <code>make help</code> in ra danh sách đầy đủ.</p>
+        <p class="jd-sub" lang="en">Every command you'll use day to day. <code>task help</code> prints the full list.</p>
+        <p class="jd-sub" lang="vi">Mọi lệnh bạn dùng hằng ngày. <code>task help</code> in ra danh sách đầy đủ.</p>
       </div>
     </div>
     <input class="jd-cheat-search" type="search" data-target="#cheat-list" placeholder="Search… / Tìm…  (e.g. migrate, logs, sqlc)">
     <div class="jd-cheat" id="cheat-list">
       <div class="jd-cheat-group c-blue">
         <h4><span lang="en">Run</span><span lang="vi">Chạy</span></h4>
-        <div class="jd-cheat-row"><code>make app-dev-bg</code><span><span lang="en">start the stack, detached</span><span lang="vi">chạy stack ở nền</span></span></div>
-        <div class="jd-cheat-row"><code>make app-dev WITH=full</code><span><span lang="en">+ Redis + Mailpit</span><span lang="vi">+ Redis + Mailpit</span></span></div>
-        <div class="jd-cheat-row"><code>make app-logs</code><span><span lang="en">follow the app logs</span><span lang="vi">xem log của app</span></span></div>
-        <div class="jd-cheat-row"><code>make app-dev-down</code><span><span lang="en">stop the stack</span><span lang="vi">dừng stack</span></span></div>
-        <div class="jd-cheat-row"><code>make app-prod-bg</code><span><span lang="en">production stack</span><span lang="vi">stack production</span></span></div>
+        <div class="jd-cheat-row"><code>task app-dev-bg</code><span><span lang="en">start the stack, detached</span><span lang="vi">chạy stack ở nền</span></span></div>
+        <div class="jd-cheat-row"><code>task app-dev WITH=full</code><span><span lang="en">+ Redis + Mailpit</span><span lang="vi">+ Redis + Mailpit</span></span></div>
+        <div class="jd-cheat-row"><code>task app-logs</code><span><span lang="en">follow the app logs</span><span lang="vi">xem log của app</span></span></div>
+        <div class="jd-cheat-row"><code>task app-dev-down</code><span><span lang="en">stop the stack</span><span lang="vi">dừng stack</span></span></div>
+        <div class="jd-cheat-row"><code>task app-prod-bg</code><span><span lang="en">production stack</span><span lang="vi">stack production</span></span></div>
       </div>
       <div class="jd-cheat-group c-green">
         <h4><span lang="en">Database</span><span lang="vi">Cơ sở dữ liệu</span></h4>
-        <div class="jd-cheat-row"><code>make migrate-up</code><span><span lang="en">apply (+ seed in dev)</span><span lang="vi">áp dụng (+ seed khi dev)</span></span></div>
-        <div class="jd-cheat-row"><code>make migrate-down</code><span><span lang="en">roll back the last one</span><span lang="vi">lùi migration cuối</span></span></div>
-        <div class="jd-cheat-row"><code>make migrate-refresh</code><span><span lang="en">⚠ drop everything & re-run</span><span lang="vi">⚠ xóa hết & chạy lại</span></span></div>
-        <div class="jd-cheat-row"><code>make migrate-create NAME=add_x</code><span><span lang="en">new migration file</span><span lang="vi">tạo file migration</span></span></div>
-        <div class="jd-cheat-row"><code>make db-seed</code><span><span lang="en">re-seed demo users</span><span lang="vi">seed lại user demo</span></span></div>
-        <div class="jd-cheat-row"><code>make export-db</code><span><span lang="en">dump the database to ./&lt;DB_NAME&gt;_&lt;time&gt;.sql</span><span lang="vi">dump database ra ./&lt;DB_NAME&gt;_&lt;time&gt;.sql</span></span></div>
-        <div class="jd-cheat-row"><code>make sqlc</code><span><span lang="en">regenerate sqlc code</span><span lang="vi">sinh lại code sqlc</span></span></div>
+        <div class="jd-cheat-row"><code>task migrate-up</code><span><span lang="en">apply (+ seed in dev)</span><span lang="vi">áp dụng (+ seed khi dev)</span></span></div>
+        <div class="jd-cheat-row"><code>task migrate-down</code><span><span lang="en">roll back the last one</span><span lang="vi">lùi migration cuối</span></span></div>
+        <div class="jd-cheat-row"><code>task migrate-refresh</code><span><span lang="en">⚠ drop everything & re-run</span><span lang="vi">⚠ xóa hết & chạy lại</span></span></div>
+        <div class="jd-cheat-row"><code>task migrate-create NAME=add_x</code><span><span lang="en">new migration file</span><span lang="vi">tạo file migration</span></span></div>
+        <div class="jd-cheat-row"><code>task db-seed</code><span><span lang="en">re-seed demo users</span><span lang="vi">seed lại user demo</span></span></div>
+        <div class="jd-cheat-row"><code>task export-db</code><span><span lang="en">dump the database to ./&lt;DB_NAME&gt;_&lt;time&gt;.sql</span><span lang="vi">dump database ra ./&lt;DB_NAME&gt;_&lt;time&gt;.sql</span></span></div>
+        <div class="jd-cheat-row"><code>task sqlc</code><span><span lang="en">regenerate sqlc code</span><span lang="vi">sinh lại code sqlc</span></span></div>
       </div>
       <div class="jd-cheat-group c-pink">
         <h4><span lang="en">Generate</span><span lang="vi">Sinh code</span></h4>
-        <div class="jd-cheat-row"><code>make feature NAME=product</code><span><span lang="en">new feature</span><span lang="vi">feature mới</span></span></div>
-        <div class="jd-cheat-row"><code>make feature-remove NAME=product</code><span><span lang="en">remove a feature</span><span lang="vi">xóa feature</span></span></div>
-        <div class="jd-cheat-row"><code>make command NAME=x SIGNATURE=a:b</code><span><span lang="en">new CLI command</span><span lang="vi">lệnh CLI mới</span></span></div>
-        <div class="jd-cheat-row"><code>make console CMD="health:check"</code><span><span lang="en">run a CLI command</span><span lang="vi">chạy lệnh CLI</span></span></div>
+        <div class="jd-cheat-row"><code>task feature NAME=product</code><span><span lang="en">new feature</span><span lang="vi">feature mới</span></span></div>
+        <div class="jd-cheat-row"><code>task feature-remove NAME=product</code><span><span lang="en">remove a feature</span><span lang="vi">xóa feature</span></span></div>
+        <div class="jd-cheat-row"><code>task command NAME=x SIGNATURE=a:b</code><span><span lang="en">new CLI command</span><span lang="vi">lệnh CLI mới</span></span></div>
+        <div class="jd-cheat-row"><code>task console CMD="health:check"</code><span><span lang="en">run a CLI command</span><span lang="vi">chạy lệnh CLI</span></span></div>
       </div>
       <div class="jd-cheat-group c-purple">
-        <h4><span lang="en">Go checks</span><span lang="vi">Kiểm tra Go</span></h4>
-        <div class="jd-cheat-row"><code>make test</code><span><span lang="en">run all tests</span><span lang="vi">chạy toàn bộ test</span></span></div>
-        <div class="jd-cheat-row"><code>make vet</code><span>go vet</span></div>
-        <div class="jd-cheat-row"><code>make fmt</code><span><span lang="en">gofmt everything</span><span lang="vi">gofmt toàn bộ</span></span></div>
-        <div class="jd-cheat-row"><code>make tidy</code><span><span lang="en">tidy go.mod / go.sum</span><span lang="vi">dọn go.mod / go.sum</span></span></div>
-        <div class="jd-cheat-row"><code>make build</code><span><span lang="en">compile bin/api</span><span lang="vi">build bin/api</span></span></div>
+        <h4><span lang="en">Go checks &amp; Git</span><span lang="vi">Kiểm tra Go &amp; Git</span></h4>
+        <div class="jd-cheat-row"><code>task test</code><span><span lang="en">run all tests</span><span lang="vi">chạy toàn bộ test</span></span></div>
+        <div class="jd-cheat-row"><code>task vet</code><span>go vet</span></div>
+        <div class="jd-cheat-row"><code>task fmt</code><span><span lang="en">gofmt everything</span><span lang="vi">gofmt toàn bộ</span></span></div>
+        <div class="jd-cheat-row"><code>task tidy</code><span><span lang="en">tidy go.mod / go.sum</span><span lang="vi">dọn go.mod / go.sum</span></span></div>
+        <div class="jd-cheat-row"><code>task hooks</code><span><span lang="en">configure Git hooks (.githooks)</span><span lang="vi">cấu hình Git hooks (.githooks)</span></span></div>
+        <div class="jd-cheat-row"><code>task build</code><span><span lang="en">compile bin/api</span><span lang="vi">build bin/api</span></span></div>
       </div>
     </div>
   </section>

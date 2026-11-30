@@ -1246,8 +1246,8 @@ export async function api(path, init = {}) {
       <span class="jd-badge">6</span>
       <div>
         <h2><span lang="en">Configuration &amp; operations</span><span lang="vi">Cấu hình &amp; vận hành</span></h2>
-        <p class="jd-sub" lang="en">All in <code>.env</code>. <code>make app-init</code> generates the three secrets; everything else has sensible defaults.</p>
-        <p class="jd-sub" lang="vi">Tất cả nằm trong <code>.env</code>. <code>make app-init</code> tự sinh ba secret; mọi thứ khác đều có giá trị mặc định hợp lý.</p>
+        <p class="jd-sub" lang="en">All in <code>.env</code>. <code>task app-init</code> generates the three secrets; everything else has sensible defaults.</p>
+        <p class="jd-sub" lang="vi">Tất cả nằm trong <code>.env</code>. <code>task app-init</code> tự sinh ba secret; mọi thứ khác đều có giá trị mặc định hợp lý.</p>
       </div>
     </div>
     <div class="jd-tablewrap" style="margin-top:18px"><table class="jd-params c-blue">
@@ -1259,7 +1259,7 @@ export async function api(path, init = {}) {
       <tr><td>AUTH_ACCESS_TOKEN_TTL</td><td>15m</td><td lang="en">Access token lifetime.</td><td lang="vi">Thời gian sống của access token.</td></tr>
       <tr><td>AUTH_REFRESH_TOKEN_TTL</td><td>720h</td><td lang="en">Refresh token lifetime — how long a user stays logged in without opening the app.</td><td lang="vi">Thời gian sống của refresh token — user giữ đăng nhập bao lâu nếu không mở app.</td></tr>
       <tr><td>AUTH_SESSION_CACHE_TTL</td><td>3m</td><td lang="en">How long a session is cached in Redis (no cache without Redis). <code>0</code> turns the cache off. If clearing the cache fails on logout (it is logged), the old session can still work for up to this long.</td><td lang="vi">Session được cache trong Redis bao lâu (không có Redis thì không cache). <code>0</code> là tắt cache. Nếu xóa cache lỗi khi logout (có log), session cũ vẫn dùng được tối đa chừng này.</td></tr>
-      <tr><td>CACHE_REDIS_ENABLED</td><td>false</td><td lang="en"><code>false</code>: no cache — sessions and permissions are read from the DB on every request; login counters live in each process's memory. <code>true</code>: Redis, shared by every instance (start it with <code>make app-dev WITH=cache</code>). While Redis is down, login, forgot-password and change-password fail with <code>500</code> (the counters fail closed); sessions already open keep working.</td><td lang="vi"><code>false</code>: không cache — session và permission được đọc từ DB ở mọi request; bộ đếm login nằm trong memory của từng process. <code>true</code>: Redis, dùng chung cho mọi instance (chạy bằng <code>make app-dev WITH=cache</code>). Khi Redis sập, login, forgot-password và change-password trả <code>500</code> (bộ đếm từ chối khi lỗi); các session đang mở vẫn hoạt động.</td></tr>
+      <tr><td>CACHE_REDIS_ENABLED</td><td>false</td><td lang="en"><code>false</code>: no cache — sessions and permissions are read from the DB on every request; login counters live in each process's memory. <code>true</code>: Redis, shared by every instance (start it with <code>task app-dev WITH=cache</code>). While Redis is down, login, forgot-password and change-password fail with <code>500</code> (the counters fail closed); sessions already open keep working.</td><td lang="vi"><code>false</code>: không cache — session và permission được đọc từ DB ở mọi request; bộ đếm login nằm trong memory của từng process. <code>true</code>: Redis, dùng chung cho mọi instance (chạy bằng <code>task app-dev WITH=cache</code>). Khi Redis sập, login, forgot-password và change-password trả <code>500</code> (bộ đếm từ chối khi lỗi); các session đang mở vẫn hoạt động.</td></tr>
       <tr><td>AUTH_PERMISSION_CACHE_TTL</td><td>60s</td><td lang="en">How long a user's permissions are cached. See <a href="access.html">Permissions &amp; roles</a>.</td><td lang="vi">Permission của user được cache bao lâu. Xem <a href="access.html">Phân quyền</a>.</td></tr>
       <tr><td>AUTH_REVOKED_RETENTION</td><td>168h</td><td lang="en">How long expired / revoked tokens are kept before cleanup. Cleanup never deletes an exchanged refresh token before it would have expired, so reuse detection keeps working whatever the retention. It also keeps the rows a live session still needs (its first row and its latest access token). Password reset tokens use the same retention.</td><td lang="vi">Token hết hạn / bị thu hồi được giữ bao lâu trước khi dọn. Cleanup không bao giờ xóa refresh token đã đổi trước thời điểm nó lẽ ra hết hạn, nên việc phát hiện dùng lại vẫn hoạt động dù retention là bao nhiêu. Nó cũng giữ các dòng mà session còn sống cần (dòng đầu tiên và access token mới nhất). Token reset mật khẩu dùng cùng retention.</td></tr>
       <tr><td>AUTH_PASSWORD_COST</td><td>10</td><td lang="en">bcrypt cost. 10 on purpose (OWASP's minimum); each +1 doubles login CPU time.</td><td lang="vi">Độ khó bcrypt. Chủ ý để 10 (mức tối thiểu của OWASP); mỗi +1 gấp đôi thời gian CPU khi login.</td></tr>
@@ -1284,18 +1284,18 @@ export async function api(path, init = {}) {
       <div class="jd-term" data-copy="commands" lang="en"><div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
 <pre data-hl="bash">
 # delete expired / revoked tokens and old password reset tokens — run daily (cron)
-$ make console CMD="auth:cleanup-tokens"
+$ task console CMD="auth:cleanup-tokens"
 
 # keep them for 3 days instead of AUTH_REVOKED_RETENTION
-$ make console CMD="auth:cleanup-tokens" ARGS="-retention=72h"
+$ task console CMD="auth:cleanup-tokens" ARGS="-retention=72h"
 </pre></div>
       <div class="jd-term" data-copy="commands" lang="vi"><div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
 <pre data-hl="bash">
 # xóa token đã hết hạn / bị thu hồi và token reset mật khẩu cũ — chạy định kỳ hàng ngày (cron)
-$ make console CMD="auth:cleanup-tokens"
+$ task console CMD="auth:cleanup-tokens"
 
 # lưu giữ lại trong 3 ngày thay vì thời gian mặc định AUTH_REVOKED_RETENTION
-$ make console CMD="auth:cleanup-tokens" ARGS="-retention=72h"
+$ task console CMD="auth:cleanup-tokens" ARGS="-retention=72h"
 </pre></div>
       <div class="jd-explain">
         <div class="jd-ex c-muted" style="cursor:default"><span class="n">!</span><span class="w"><span lang="en">A key leaked</span><span lang="vi">Lộ key</span></span><span class="x" lang="en">Replace both <code>AUTH_TOKEN_*</code> keys and restart. Every token becomes "Invalid token" — everyone logs in again.</span><span class="x" lang="vi">Thay cả hai key <code>AUTH_TOKEN_*</code> và khởi động lại. Mọi token thành "Invalid token" — mọi người đăng nhập lại.</span></div>

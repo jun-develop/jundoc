@@ -629,7 +629,7 @@ func NewConsoleFx() *fx.App {
           <span class="x"><span lang="en">Local override (Module scope): By default, the entire app shares a global logger. Inside the database module only, <code>fx.Decorate</code> swaps that default with the specialized <code>"sql"</code> logger. Outside development this routes all database query logs to a dedicated file (<code>storage/logs/sql.log</code>) without cluttering the main application log; in development every channel, <code>sql</code> included, prints to the console.</span><span lang="vi">Thay thế linh kiện cục bộ (Chỉ riêng module này): Bình thường toàn bộ app dùng chung Logger mặc định. Nhưng riêng bên trong module Database, <code>fx.Decorate</code> sẽ "tráo" Logger mặc định bằng Logger chuyên biệt (<code>name:"sql"</code>). Nhờ đó, ngoài môi trường development, mọi câu lệnh truy vấn SQL được ghi ra file log riêng (<code>storage/logs/sql.log</code>) mà không làm ngập rác file log chính của ứng dụng; còn ở development, mọi kênh log (kể cả <code>sql</code>) đều in ra console.</span></span></div>
         <div class="jd-ex c-blue" data-code="#code-fx" data-show="13-17"><span class="n">6</span>
           <span class="w">audit.Module, access.Module, auth.Module, user.Module</span>
-          <span class="x"><span lang="en">Feature enablement. Add a module to activate a feature, or comment it out to disable. <code>make feature NAME=...</code> registers your new module here automatically. <code>provideAuditRecorder</code> gives the features the audit Recorder, or <code>auditlog.Nop</code> when <code>audit.Module</code> is removed (<a href="audit.html#flow">Audit log</a>).</span><span lang="vi">Công tắc bật/tắt tính năng: Muốn dùng tính năng nào chỉ việc thêm một dòng Module ở đây, muốn tạm tắt thì chú thích (comment) lại. Lệnh <code>make feature NAME=...</code> sẽ tự động đăng ký dòng này cho bạn. <code>provideAuditRecorder</code> đưa Recorder của audit cho các feature, hoặc <code>auditlog.Nop</code> khi bỏ <code>audit.Module</code> (<a href="audit.html#flow">Audit log</a>).</span></span></div>
+          <span class="x"><span lang="en">Feature enablement. Add a module to activate a feature, or comment it out to disable. <code>task feature NAME=...</code> registers your new module here automatically. <code>provideAuditRecorder</code> gives the features the audit Recorder, or <code>auditlog.Nop</code> when <code>audit.Module</code> is removed (<a href="audit.html#flow">Audit log</a>).</span><span lang="vi">Công tắc bật/tắt tính năng: Muốn dùng tính năng nào chỉ việc thêm một dòng Module ở đây, muốn tạm tắt thì chú thích (comment) lại. Lệnh <code>task feature NAME=...</code> sẽ tự động đăng ký dòng này cho bạn. <code>provideAuditRecorder</code> đưa Recorder của audit cho các feature, hoặc <code>auditlog.Nop</code> khi bỏ <code>audit.Module</code> (<a href="audit.html#flow">Audit log</a>).</span></span></div>
         <div class="jd-ex c-blue" data-code="#code-fx" data-show="25-27,29"><span class="n">7</span>
           <span class="w">fx.Invoke(router.RegisterAll) · PermissionCheck</span>
           <span class="x"><span lang="en">Startup triggers: <code>router.RegisterAll</code> mounts every route onto Gin (its Guard comes from <code>middleware.NewGuard</code>); <code>access.PermissionCheck</code> adds an OnStart hook that stops the app if a permission the code uses is missing from the database; <code>(*App).Run</code> adds the OnStart hook that starts the HTTP server. OnStart hooks run in the order they were added. Without these Invokes, lazy providers would never be built.</span><span lang="vi">Các điểm kích hoạt khởi động: <code>router.RegisterAll</code> gắn mọi route lên Gin (Guard của nó lấy từ <code>middleware.NewGuard</code>); <code>access.PermissionCheck</code> thêm hook OnStart dừng app nếu database thiếu permission mà code dùng; <code>(*App).Run</code> thêm hook OnStart bật HTTP server. Các hook OnStart chạy theo thứ tự được thêm. Không có các Invoke này, provider lazy sẽ không bao giờ được tạo.</span></span></div>
@@ -638,7 +638,7 @@ func NewConsoleFx() *fx.App {
           <span class="x"><span lang="en">Assembles the dependency graph, checks that everything the Invokes need (directly or indirectly) can be built, triggers OnStart lifecycle hooks, and blocks until a termination signal is received.</span><span lang="vi">Khởi động cỗ máy: Lắp ráp các linh kiện mà các Invoke cần (trực tiếp hoặc gián tiếp), kiểm tra nếu thiếu thứ gì thì báo lỗi dừng ngay lập tức (Fail Fast), kích hoạt các dịch vụ (OnStart) và giữ ứng dụng luôn chạy cho đến khi nhận lệnh tắt.</span></span></div>
         <div class="jd-ex c-blue" data-code="#code-fx" data-show="38-44"><span class="n">9</span>
           <span class="w">NewConsoleFx</span>
-          <span class="x"><span lang="en">Shares identical CoreModules (DB, cache, services) but replaces the HTTP server with console command dispatching. Used by <code>make console</code>. Logs go to files only, whatever the environment; add <code>--verbose</code> (app logs + SQL) or <code>--debug</code> (everything, Fx events included) inside <code>CMD</code> to print them. It leaves out <code>access.PermissionCheck</code>, so <code>db:migrate</code> can run before the permissions exist.</span><span lang="vi">Bản chạy cho dòng lệnh (CLI): Dùng chung 100% CoreModules (Database, Cache, Service...) y hệt API, nhưng không bật HTTP Server mà chỉ chạy lệnh console được chọn (thông qua lệnh <code>make console</code>). Log chỉ ghi vào file, dù môi trường là gì; thêm <code>--verbose</code> (log app + SQL) hoặc <code>--debug</code> (in hết, kể cả event Fx) vào trong <code>CMD</code> để in ra màn hình. Nó không có <code>access.PermissionCheck</code>, nên <code>db:migrate</code> chạy được khi permission chưa có.</span></span></div>
+          <span class="x"><span lang="en">Shares identical CoreModules (DB, cache, services) but replaces the HTTP server with console command dispatching. Used by <code>task console</code>. Logs go to files only, whatever the environment; add <code>--verbose</code> (app logs + SQL) or <code>--debug</code> (everything, Fx events included) inside <code>CMD</code> to print them. It leaves out <code>access.PermissionCheck</code>, so <code>db:migrate</code> can run before the permissions exist.</span><span lang="vi">Bản chạy cho dòng lệnh (CLI): Dùng chung 100% CoreModules (Database, Cache, Service...) y hệt API, nhưng không bật HTTP Server mà chỉ chạy lệnh console được chọn (thông qua lệnh <code>task console</code>). Log chỉ ghi vào file, dù môi trường là gì; thêm <code>--verbose</code> (log app + SQL) hoặc <code>--debug</code> (in hết, kể cả event Fx) vào trong <code>CMD</code> để in ra màn hình. Nó không có <code>access.PermissionCheck</code>, nên <code>db:migrate</code> chạy được khi permission chưa có.</span></span></div>
       </div>
     </div>
   </section>
@@ -663,7 +663,7 @@ func NewConsoleFx() *fx.App {
       <div style="display:grid;gap:14px;flex:1.1">
         <div class="jd-node is-tint c-green" data-node="g1"><span class="t mono" style="font-size:14px">auth/module.go</span><div class="p">group:"routes"</div></div>
         <div class="jd-node is-tint c-green" data-node="g2"><span class="t mono" style="font-size:14px">user/module.go</span><div class="p">group:"routes"</div></div>
-        <div class="jd-node is-tint is-opt c-green" data-node="g3"><span class="t mono" style="font-size:14px">product/module.go</span><div class="p"><span lang="en">after make feature</span><span lang="vi">tự động sau make feature</span></div></div>
+        <div class="jd-node is-tint is-opt c-green" data-node="g3"><span class="t mono" style="font-size:14px">product/module.go</span><div class="p"><span lang="en">after task feature</span><span lang="vi">tự động sau task feature</span></div></div>
       </div>
       <div class="jd-node c-green" data-node="bag" style="flex:.8;text-align:center">
         <span style="font-size:26px">🏷️</span><span class="t mono">group:"routes"</span>
@@ -821,8 +821,8 @@ func (a *App) Run(lc fx.Lifecycle, shutdowner fx.Shutdowner) {
       <span class="jd-badge">8</span>
       <div>
         <h2><span lang="en">Cheat sheet</span><span lang="vi">Mẫu thường dùng</span></h2>
-        <p class="jd-sub" lang="en">Common development scenarios. Note that <code>make feature</code> and <code>make command</code> generate most boilerplate automatically.</p>
-        <p class="jd-sub" lang="vi">Gặp tình huống nào, viết code tương ứng như thế đó. Bật mí: Lệnh <code>make feature</code> và <code>make command</code> đã tự động sinh sẵn phần lớn các đoạn mã này cho bạn.</p>
+        <p class="jd-sub" lang="en">Common development scenarios. Note that <code>task feature</code> and <code>task command</code> generate most boilerplate automatically.</p>
+        <p class="jd-sub" lang="vi">Gặp tình huống nào, viết code tương ứng như thế đó. Bật mí: Lệnh <code>task feature</code> và <code>task command</code> đã tự động sinh sẵn phần lớn các đoạn mã này cho bạn.</p>
       </div>
     </div>
     <div class="jd-recipes" style="margin-top:20px">
@@ -856,7 +856,7 @@ fx.Provide(service.NewProductService),</pre>
     fx.As(new(console.Command)),
     fx.ResultTags(`group:"commands"`),
 )),</pre>
-        <div class="why" lang="en">Immediately runnable via <code>make console CMD="product:sync"</code>.</div><div class="why" lang="vi">Lệnh sẽ tự động được gom vào danh sách commands. Bạn có thể gõ chạy ngay lập tức qua terminal: <code>make console CMD="product:sync"</code>.</div></div>
+        <div class="why" lang="en">Immediately runnable via <code>task console CMD="product:sync"</code>.</div><div class="why" lang="vi">Lệnh sẽ tự động được gom vào danh sách commands. Bạn có thể gõ chạy ngay lập tức qua terminal: <code>task console CMD="product:sync"</code>.</div></div>
       <div class="jd-rc"><div class="q" lang="en">Run code at startup / shutdown</div><div class="q" lang="vi">Chạy code khi ứng dụng khởi động / khi tắt ứng dụng</div>
 <pre data-hl="go" lang="en">fx.Invoke(registerTranslations),
 
@@ -872,7 +872,7 @@ lc.Append(fx.Hook{OnStart: …, OnStop: …})</pre>
 auth.Module,
 user.Module,
 product.Module,</pre>
-        <div class="why" lang="en"><code>make feature NAME=product</code> scaffolds code and registers the module automatically.</div><div class="why" lang="vi">Chỉ cần thêm tên module vào <code>CoreModules</code>. Khi bạn gõ lệnh <code>make feature NAME=product</code>, Jungo sẽ tự động tạo file và đăng ký sẵn dòng này cho bạn.</div></div>
+        <div class="why" lang="en"><code>task feature NAME=product</code> scaffolds code and registers the module automatically.</div><div class="why" lang="vi">Chỉ cần thêm tên module vào <code>CoreModules</code>. Khi bạn gõ lệnh <code>task feature NAME=product</code>, Jungo sẽ tự động tạo file và đăng ký sẵn dòng này cho bạn.</div></div>
     </div>
   </section>
 

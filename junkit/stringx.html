@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Junkit stringx · Jundoc</title>
-  <meta name="description" content="junkit/stringx: string helpers the standard strings package lacks — case conversion (snake, Pascal, camel) and rune-safe first-letter casing.">
+  <meta name="description" content="junkit/stringx: string helpers the standard strings package lacks — case conversion (snake, Pascal, camel, kebab/slug) and rune-safe first-letter casing.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -20,8 +20,8 @@
   <header class="jd-hero" style="background:radial-gradient(1000px 380px at 0% 0%, rgba(148,163,184,.45), transparent 60%),linear-gradient(135deg,#1e293b,#334155 55%,#0e7490)">
     <div class="jd-eyebrow">Junkit · stringx</div>
     <h1>stringx</h1>
-    <p lang="en">String helpers the standard <code>strings</code> package lacks: convert identifiers between <code>snake_case</code>, <code>PascalCase</code> and <code>camelCase</code>, and change the case of the first letter only. The first-letter helpers work on runes, so Vietnamese text is safe.</p>
-    <p lang="vi">Các hàm cho chuỗi mà package chuẩn <code>strings</code> chưa có: chuyển tên định danh giữa <code>snake_case</code>, <code>PascalCase</code> và <code>camelCase</code>, và chỉ đổi hoa/thường chữ cái đầu. Các hàm chữ cái đầu làm việc theo rune, nên an toàn với tiếng Việt.</p>
+    <p lang="en">String helpers the standard <code>strings</code> package lacks: convert identifiers between <code>snake_case</code>, <code>PascalCase</code>, <code>camelCase</code> and URL/identifier <code>kebab-case</code> slugs, and change the case of the first letter only. The first-letter helpers work on runes, so Vietnamese text is safe.</p>
+    <p lang="vi">Các hàm cho chuỗi mà package chuẩn <code>strings</code> chưa có: chuyển tên định danh giữa <code>snake_case</code>, <code>PascalCase</code>, <code>camelCase</code> và slug <code>kebab-case</code> cho URL/identifier, và chỉ đổi hoa/thường chữ cái đầu. Các hàm chữ cái đầu làm việc theo rune, nên an toàn với tiếng Việt.</p>
     <div class="jd-chips">
       <span class="jd-chip">github.com/jun-develop/junkit/stringx</span>
       <span class="jd-chip"><span lang="en">No Fx module</span><span lang="vi">Không có Fx module</span></span>
@@ -52,12 +52,16 @@ stringx.ToCamel("order_item")  // "orderItem"
 
 stringx.UpperFirst("đẹp trai") // "Đẹp trai"
 stringx.LowerFirst("Hello")    // "hello"
+
+stringx.Slug("My Cool App")     // "my-cool-app"
+stringx.Slug("user_profile_id") // "user-profile-id"
 </pre></div>
       </div></div>
       <div class="jd-explain">
         <div class="jd-ex c-blue" data-code="#code-quick" data-show="1-3"><span class="n">1</span><span class="w"><span lang="en">Go name → snake_case</span><span lang="vi">Tên Go → snake_case</span></span><span class="x" lang="en">An acronym stays one word: <code>URL</code>, <code>API</code> and <code>ID</code> are not split letter by letter.</span><span class="x" lang="vi">Từ viết tắt được giữ thành một từ: <code>URL</code>, <code>API</code> và <code>ID</code> không bị tách từng chữ.</span></div>
         <div class="jd-ex c-blue" data-code="#code-quick" data-show="5-6"><span class="n">2</span><span class="w"><span lang="en">snake_case → Go name</span><span lang="vi">snake_case → tên Go</span></span><span class="x" lang="en">Splits on <code>_</code> and upper-cases each part's first letter. <code>ToCamel</code> then lower-cases the first letter.</span><span class="x" lang="vi">Tách theo <code>_</code> và viết hoa chữ cái đầu của mỗi phần. <code>ToCamel</code> sau đó viết thường chữ cái đầu.</span></div>
         <div class="jd-ex c-blue" data-code="#code-quick" data-show="8-9"><span class="n">3</span><span class="w"><span lang="en">First letter only</span><span lang="vi">Chỉ chữ cái đầu</span></span><span class="x" lang="en">The rest of the string is unchanged. A multi-byte first letter such as <code>đ</code> is handled as one rune.</span><span class="x" lang="vi">Phần còn lại của chuỗi giữ nguyên. Chữ cái đầu nhiều byte như <code>đ</code> được xử lý như một rune.</span></div>
+        <div class="jd-ex c-blue" data-code="#code-quick" data-show="11-12"><span class="n">4</span><span class="w"><span lang="en">URL / Identifier Slug</span><span lang="vi">Slug URL / Định danh</span></span><span class="x" lang="en">Converts spaces, special symbols, and Pascal/camelCase into clean kebab-case slugs safe for URLs and Docker identifiers.</span><span class="x" lang="vi">Chuyển khoảng trắng, ký tự đặc biệt và Pascal/camelCase thành kebab-case slug an toàn cho URL và tên Docker.</span></div>
       </div>
     </div>
   </section>
@@ -113,6 +117,14 @@ stringx.LowerFirst("Hello")    // "hello"
           <li lang="en">An empty string, or one whose first rune is already lower-case, is returned as is.</li><li lang="vi">Chuỗi rỗng, hoặc chuỗi có rune đầu đã viết thường, được trả về nguyên vẹn.</li>
         </ul>
       </div>
+      <div class="jd-sym c-green">
+        <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Slug</span></div>
+        <div class="jd-term"><pre data-hl="go">func Slug(s string) string</pre></div>
+        <ul>
+          <li lang="en">Converts a string into a sanitized, URL- and identifier-friendly kebab-case slug.</li><li lang="vi">Chuyển đổi chuỗi thành slug dạng kebab-case an toàn cho URL và tên định danh (như container, network).</li>
+          <li lang="en">Converts PascalCase and camelCase identifiers to separated words (<code>MyCoolApp</code> → <code>my-cool-app</code>), replaces non-alphanumeric runes with hyphens, collapses consecutive hyphens, and trims leading/trailing hyphens.</li><li lang="vi">Chuyển các định danh PascalCase và camelCase thành các từ phân cách bằng gạch nối (<code>MyCoolApp</code> → <code>my-cool-app</code>), thay ký tự không phải chữ-số bằng gạch nối, gộp nhiều gạch nối liên tiếp và cắt gạch nối ở đầu/cuối.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -128,6 +140,7 @@ stringx.LowerFirst("Hello")    // "hello"
     </div>
     <div class="jd-tablewrap" style="margin-top:16px"><table class="jd-params c-orange">
       <tr><th>file</th><th><span lang="en">what it does</span><span lang="vi">làm gì</span></th></tr>
+      <tr><td>cmd/init/main.go · helpers.go</td><td lang="en"><code>Slug</code> sanitizes the app name input into a valid, safe Docker container and network name.</td><td lang="vi"><code>Slug</code> chuẩn hoá tên ứng dụng nhập vào thành tên hợp lệ, an toàn cho Docker container và network.</td></tr>
       <tr><td>internal/common/auditlog/changes.go</td><td lang="en"><code>Changes</code> keys each changed field by <code>stringx.ToSnake(field.Name)</code>, so <code>AvatarURL</code> is logged as <code>avatar_url</code>.</td><td lang="vi"><code>Changes</code> đặt key cho mỗi field thay đổi bằng <code>stringx.ToSnake(field.Name)</code>, nên <code>AvatarURL</code> được ghi là <code>avatar_url</code>.</td></tr>
       <tr><td>cmd/scaffold/templates.go</td><td lang="en"><code>ToPascal</code> for <code>PASCAL_PLURAL</code>; <code>UpperFirst</code> for the <code>NAME_WORDS</code> and <code>PLURAL_TITLE</code> messages.</td><td lang="vi"><code>ToPascal</code> cho <code>PASCAL_PLURAL</code>; <code>UpperFirst</code> cho các thông báo <code>NAME_WORDS</code> và <code>PLURAL_TITLE</code>.</td></tr>
       <tr><td>junkit/validation/helper.go · validation.go</td><td lang="en"><code>ToSnake</code> turns Go field paths into the keys of the 422 error map (see <a href="validation.html">validation</a>).</td><td lang="vi"><code>ToSnake</code> biến đường dẫn field Go thành key của map lỗi 422 (xem <a href="validation.html">validation</a>).</td></tr>

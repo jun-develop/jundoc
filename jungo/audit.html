@@ -146,8 +146,8 @@ type Recorder interface {
     <p class="jd-sub" lang="vi">Không được ghi: đăng nhập, đăng xuất và session; đặt lại mật khẩu; khóa tài khoản sau nhiều lần đăng nhập sai; mọi thứ ghi bằng SQL tay (psql, DBeaver, migration).</p>
 
     <h3 style="margin-top:26px"><span lang="en">Recording in your feature</span><span lang="vi">Ghi audit trong feature của bạn</span></h3>
-    <p lang="en"><code>make feature</code> does not add auditing. Take <code>auditlog.Recorder</code> in the service's params and call it in the transaction that makes the change:</p>
-    <p lang="vi"><code>make feature</code> không thêm audit. Nhận <code>auditlog.Recorder</code> trong params của service và gọi nó trong transaction thực hiện thay đổi:</p>
+    <p lang="en"><code>task feature</code> does not add auditing. Take <code>auditlog.Recorder</code> in the service's params and call it in the transaction that makes the change:</p>
+    <p lang="vi"><code>task feature</code> không thêm audit. Nhận <code>auditlog.Recorder</code> trong params của service và gọi nó trong transaction thực hiện thay đổi:</p>
     <div class="jd-term" data-copy><div class="jd-term-bar"><i></i><i></i><i></i><span>internal/features/order/service/order_service.go</span></div>
 <pre data-hl="go">
 err := s.repo.WithTransaction(ctx, func(ctx context.Context) error {
@@ -292,7 +292,7 @@ $ curl -s -G localhost:$API_SERVER_PORT/api/v1/audit-logs \
     </div>
     <div class="jd-term" data-copy="commands" style="margin-top:18px"><div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
 <pre data-hl="bash">
-$ make console CMD="audit:cleanup-logs"
+$ task console CMD="audit:cleanup-logs"
  ✅ Deleted 312 expired audit entries
 </pre></div>
   </section>

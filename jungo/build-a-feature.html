@@ -23,7 +23,7 @@
     <p lang="en">Never touched this codebase? Follow this page top to bottom. You will generate a <code>product</code> feature, follow one real endpoint — <code>PATCH /api/v1/products/:uuid</code>, edit a name — through <b>every</b> layer, call it, and learn the three tools you debug with: logs, <code>trace_id</code> and <code>?t_debug</code>.</p>
     <p lang="vi">Chưa từng đụng tới codebase này? Đọc trang này từ trên xuống. Bạn sẽ sinh một feature <code>product</code>, lần theo một endpoint thật — <code>PATCH /api/v1/products/:uuid</code>, sửa tên — qua <b>mọi</b> tầng, gọi thử, và học ba công cụ để debug: log, <code>trace_id</code> và <code>?t_debug</code>.</p>
     <div class="jd-chips">
-      <span class="jd-chip">cmd/scaffold · make feature</span>
+      <span class="jd-chip">cmd/scaffold · task feature</span>
       <span class="jd-chip">SQL → sqlc → domain → repo → service → DTO → handler → router</span>
       <span class="jd-chip">logs · trace_id · t_debug</span>
     </div>
@@ -106,7 +106,7 @@
         <div class="jd-tablewrap"><table class="jd-params is-prose">
           <tr><th><span lang="en">I need to…</span><span lang="vi">Tôi cần…</span></th><th><span lang="en">File</span><span lang="vi">File</span></th></tr>
           <tr><td><span lang="en">add / change a column</span><span lang="vi">Thêm hoặc đổi cột trong database</span></td><td><code>database/primary/migrations/</code> <span lang="en">new file pair, never edit an applied one</span><span lang="vi">Tạo cặp file migration mới, không sửa file đã chạy</span></td></tr>
-          <tr><td><span lang="en">write SQL</span><span lang="vi">Viết câu truy vấn SQL mới</span></td><td><code>database/primary/queries/xxxxx.sql</code> → <code>make sqlc</code></td></tr>
+          <tr><td><span lang="en">write SQL</span><span lang="vi">Viết câu truy vấn SQL mới</span></td><td><code>database/primary/queries/xxxxx.sql</code> → <code>task sqlc</code></td></tr>
           <tr><td><span lang="en">check input format (required, min, email…)</span><span lang="vi">Validate định dạng input (required, min, email…)</span></td><td><code>dto/v1/</code> — <span lang="en">the <code>binding:"…"</code> tag</span><span lang="vi">tag <code>binding:"…"</code></span></td></tr>
           <tr><td><span lang="en">a business rule ("only the owner may edit")</span><span lang="vi">Quy tắc nghiệp vụ (vd: "chỉ chủ sở hữu mới có quyền sửa")</span></td><td><code>service/</code></td></tr>
           <tr><td><span lang="en">a new error for the client</span><span lang="vi">Mã lỗi nghiệp vụ trả về cho client</span></td><td><code>domain/errors.go</code> + <span lang="en">text in</span><span lang="vi">câu chữ trong</span> <code>module.go</code></td></tr>
@@ -143,8 +143,8 @@
       <span class="jd-badge">2</span>
       <div>
         <h2><span lang="en">Generate the skeleton</span><span lang="vi">Khởi tạo khung (skeleton) cho feature</span></h2>
-        <p class="jd-sub" lang="en">Start the stack first (<code>make app-dev-bg</code>, see <a href="overview.html#run">Overview</a>). Then do these three steps <b>on your machine</b>, from the Jungo folder. The app container reloads by itself when a <code>.go</code> file changes; it won't start until step 3 is done (it checks at startup that every permission it uses is in the database).</p>
-        <p class="jd-sub" lang="vi">Trước tiên khởi động stack (<code>make app-dev-bg</code>, xem <a href="overview.html#run">Tổng quan</a>). Sau đó làm 3 bước dưới đây <b>trên máy bạn</b>, tại thư mục <code>jungo</code>. Container app tự reload khi file <code>.go</code> thay đổi; app chỉ chạy được sau bước 3 (khi khởi động nó kiểm tra mọi permission nó dùng đã có trong database).</p>
+        <p class="jd-sub" lang="en">Start the stack first (<code>task app-dev-bg</code>, see <a href="overview.html#run">Overview</a>). Then do these three steps <b>on your machine</b>, from the Jungo folder. The app container reloads by itself when a <code>.go</code> file changes; it won't start until step 3 is done (it checks at startup that every permission it uses is in the database).</p>
+        <p class="jd-sub" lang="vi">Trước tiên khởi động stack (<code>task app-dev-bg</code>, xem <a href="overview.html#run">Tổng quan</a>). Sau đó làm 3 bước dưới đây <b>trên máy bạn</b>, tại thư mục <code>jungo</code>. Container app tự reload khi file <code>.go</code> thay đổi; app chỉ chạy được sau bước 3 (khi khởi động nó kiểm tra mọi permission nó dùng đã có trong database).</p>
       </div>
     </div>
 
@@ -152,17 +152,17 @@
       {"from":"g1","to":"g2","color":"pink"},
       {"from":"g2","to":"g3","color":"pink"}]'>
       <div class="jd-node is-tint c-pink" data-node="g1">
-        <span class="k">1</span><span class="t mono" style="font-size:14px">make feature NAME=product</span>
+        <span class="k">1</span><span class="t mono" style="font-size:14px">task feature NAME=product</span>
         <div class="d" lang="en">Generates the code (with its permissions and their labels), a migration and a query file.</div>
         <div class="d" lang="vi">Sinh code (kèm permission và nhãn của chúng), file migration và file query.</div>
       </div>
       <div class="jd-node is-tint c-pink" data-node="g2">
-        <span class="k">2</span><span class="t mono" style="font-size:14px">make sqlc</span>
+        <span class="k">2</span><span class="t mono" style="font-size:14px">task sqlc</span>
         <div class="d" lang="en">Generates the Go code for <code>queries/product.sql</code>. The project doesn't compile without it.</div>
         <div class="d" lang="vi">Sinh code Go cho <code>queries/product.sql</code>. Thiếu bước này project không biên dịch được.</div>
       </div>
       <div class="jd-node is-tint c-pink" data-node="g3">
-        <span class="k">3</span><span class="t mono" style="font-size:14px">make migrate-up</span>
+        <span class="k">3</span><span class="t mono" style="font-size:14px">task migrate-up</span>
         <div class="d" lang="en">Creates the <code>products</code> table, adds <code>products:*</code> to <code>permissions</code> and gives them to <code>super_admin</code>. Then the app starts. A generated feature records nothing in the audit log; to record its changes, call <code>auditlog.Recorder</code> in the service (<a href="audit.html#coverage">Audit log</a>).</div>
         <div class="d" lang="vi">Tạo bảng <code>products</code>, thêm <code>products:*</code> vào <code>permissions</code> và cấp cho <code>super_admin</code>. Xong bước này app chạy được. Feature sinh ra không ghi gì vào audit log; muốn ghi lại thay đổi của nó, hãy gọi <code>auditlog.Recorder</code> trong service (<a href="audit.html#coverage">Audit log</a>).</div>
       </div>
@@ -171,7 +171,7 @@
     <div class="jd-grid-2" style="margin-top:30px">
       <div>
         <h3><span lang="en">What the generator prints</span><span lang="vi">Generator in ra những gì</span></h3>
-        <div class="jd-term"><div class="jd-term-bar"><i></i><i></i><i></i><span>make feature NAME=product</span></div>
+        <div class="jd-term"><div class="jd-term-bar"><i></i><i></i><i></i><span>task feature NAME=product</span></div>
 <pre data-hl="bash">
 ⚡ Generating feature "product" (table "products", migration 000006)...
  ✅ Created internal/database/primary/migrations/000006_products.up.sql
@@ -191,8 +191,8 @@
 → Registering jungo/internal/features/product in internal/app/fx.go
  ✅ Registered in internal/app/fx.go
  ✅ Feature "product" generated in internal/features/product
-⚡ Next: make sqlc         (generates internal/database/primary/sqlc/product.sql.go; the feature does not build before)
-⚡ Then: make migrate-up   (creates the products table and its products:* permissions, granted to super_admin)
+⚡ Next: task sqlc         (generates internal/database/primary/sqlc/product.sql.go; the feature does not build before)
+⚡ Then: task migrate-up   (creates the products table and its products:* permissions, granted to super_admin)
 ⚡ Then: go build ./... &amp;&amp; go test ./internal/features/product/...
 </pre></div>
       </div>
@@ -229,7 +229,7 @@
         </ul>
         <div class="jd-term" data-copy="commands"><div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
 <pre data-hl="bash">
-$ make feature NAME=product TABLE=items
+$ task feature NAME=product TABLE=items
 </pre></div>
       </div>
       <div>
@@ -238,15 +238,15 @@ $ make feature NAME=product TABLE=items
         <p lang="vi"><code>feature-remove</code> xóa <code>features/product/</code>, <code>queries/product.sql</code>, <code>sqlc/product.sql.go</code> và dòng trong <code>fx.go</code>. Bảng và file migration vẫn còn; làm tiếp bằng tay:</p>
         <div class="jd-term" data-copy="commands"><div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
 <pre data-hl="bash">
-$ make feature-remove NAME=product
-$ make migrate-down
+$ task feature-remove NAME=product
+$ task migrate-down
 $ rm internal/database/primary/migrations/*_products.{up,down}.sql
-$ make sqlc
+$ task sqlc
 </pre></div>
         <div class="jd-callout c-red" style="margin-top:12px">
           <b lang="en">Warning:</b><b lang="vi">Cảnh báo:</b>
-          <span lang="en"><code>make migrate-down</code> rolls back only the <b>last</b> migration and drops its table and permissions. Run it only if that migration is this feature's. With <code>TABLE=items</code> the files are <code>*_items.*</code>: <code>feature-remove</code> does not know the custom table, so the file names it prints are wrong.</span>
-          <span lang="vi"><code>make migrate-down</code> chỉ rollback migration <b>cuối cùng</b> và xóa bảng cùng permission của nó. Chỉ chạy khi migration đó đúng là của feature này. Nếu dùng <code>TABLE=items</code> thì file là <code>*_items.*</code>: <code>feature-remove</code> không biết tên bảng tùy chỉnh, nên tên file nó in ra sẽ sai.</span>
+          <span lang="en"><code>task migrate-down</code> rolls back only the <b>last</b> migration and drops its table and permissions. Run it only if that migration is this feature's. With <code>TABLE=items</code> the files are <code>*_items.*</code>: <code>feature-remove</code> does not know the custom table, so the file names it prints are wrong.</span>
+          <span lang="vi"><code>task migrate-down</code> chỉ rollback migration <b>cuối cùng</b> và xóa bảng cùng permission của nó. Chỉ chạy khi migration đó đúng là của feature này. Nếu dùng <code>TABLE=items</code> thì file là <code>*_items.*</code>: <code>feature-remove</code> không biết tên bảng tùy chỉnh, nên tên file nó in ra sẽ sai.</span>
         </div>
       </div>
     </div>
@@ -283,7 +283,7 @@ UPDATE products SET
 WHERE uuid = sqlc.arg(uuid) AND deleted_at IS NULL
 RETURNING *;
 </pre></div>
-          <div class="jd-term"><div class="jd-term-bar"><i></i><i></i><i></i><span>make sqlc → sqlc/product.sql.go · <span lang="en">generated, don't edit</span><span lang="vi">được sinh, đừng sửa</span></span></div>
+          <div class="jd-term"><div class="jd-term-bar"><i></i><i></i><i></i><span>task sqlc → sqlc/product.sql.go · <span lang="en">generated, don't edit</span><span lang="vi">được sinh, đừng sửa</span></span></div>
 <pre data-hl="go" data-lines="2">
 type UpdateProductParams struct {
     Name   *string   `db:"name" json:"name"`     // narg → pointer: nil = NULL
@@ -337,8 +337,8 @@ WHERE uuid = '…' AND deleted_at IS NULL RETURNING id, uuid, name, status, …
             </table>
           </div>
 
-        <p class="jd-hint" style="margin-top:12px" lang="en">Changed a <code>.sql</code> file? Run <code>make sqlc</code>. Need a new column? That starts with a new migration (<code>make migrate-create NAME=…</code>, then <code>make migrate-up</code>) — never edit one that already ran.</p>
-        <p class="jd-hint" style="margin-top:12px" lang="vi">Vừa sửa file <code>.sql</code>? Hãy chạy <code>make sqlc</code> để cập nhật code Go. Cần thêm cột mới vào bảng? Hãy tạo migration mới (<code>make migrate-create NAME=…</code> rồi <code>make migrate-up</code>) — tuyệt đối không sửa trực tiếp file migration đã từng được thực thi.</p>
+        <p class="jd-hint" style="margin-top:12px" lang="en">Changed a <code>.sql</code> file? Run <code>task sqlc</code>. Need a new column? That starts with a new migration (<code>task migrate-create NAME=…</code>, then <code>task migrate-up</code>) — never edit one that already ran.</p>
+        <p class="jd-hint" style="margin-top:12px" lang="vi">Vừa sửa file <code>.sql</code>? Hãy chạy <code>task sqlc</code> để cập nhật code Go. Cần thêm cột mới vào bảng? Hãy tạo migration mới (<code>task migrate-create NAME=…</code> rồi <code>task migrate-up</code>) — tuyệt đối không sửa trực tiếp file migration đã từng được thực thi.</p>
       </div>
 
       <!-- 3.2 -->
@@ -742,8 +742,8 @@ func TestProductService_UpdateProduct_StoresChanges(t *testing.T) {
 $ go test ./internal/features/product/... -v
 
 # everything, like CI would
-$ make test
-$ make vet
+$ task test
+$ task vet
 </pre></div>
 <div class="jd-term" lang="vi" data-copy="commands"><div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
 <pre data-hl="bash">
@@ -751,8 +751,8 @@ $ make vet
 $ go test ./internal/features/product/... -v
 
 # toàn bộ, như CI chạy
-$ make test
-$ make vet
+$ task test
+$ task vet
 </pre></div>
             <p class="jd-hint" style="margin-top:10px" lang="en">Keep one test per branch of the service: once you add a rule in 3.4, test both the allowed and the refused case.</p>
             <p class="jd-hint" style="margin-top:10px" lang="vi">Giữ thói quen mỗi nhánh của service một test: khi thêm quy tắc ở 3.4, test cả trường hợp được phép và bị từ chối.</p>
@@ -945,8 +945,8 @@ $ curl -s -X PATCH localhost:$API_SERVER_PORT/api/v1/products/$UUID \
       <span class="jd-badge">5</span>
       <div>
         <h2><span lang="en">Debug: logs, trace_id and t_debug</span><span lang="vi">Bộ ba công cụ Debug: Log, trace_id và ?t_debug</span></h2>
-        <p class="jd-sub" lang="en">Three tools, in the order you reach for them. The example is a real, very common bug: <code>make feature</code> and <code>make sqlc</code> were run, but <code>make migrate-up</code> was forgotten, so the <code>products</code> table does not exist.</p>
-        <p class="jd-sub" lang="vi">Ba công cụ, theo thứ tự bạn sẽ dùng. Ví dụ là một lỗi thật và rất hay gặp: đã chạy <code>make feature</code> và <code>make sqlc</code> nhưng quên <code>make migrate-up</code>, nên bảng <code>products</code> chưa tồn tại.</p>
+        <p class="jd-sub" lang="en">Three tools, in the order you reach for them. The example is a real, very common bug: <code>task feature</code> and <code>task sqlc</code> were run, but <code>task migrate-up</code> was forgotten, so the <code>products</code> table does not exist.</p>
+        <p class="jd-sub" lang="vi">Ba công cụ, theo thứ tự bạn sẽ dùng. Ví dụ là một lỗi thật và rất hay gặp: đã chạy <code>task feature</code> và <code>task sqlc</code> nhưng quên <code>task migrate-up</code>, nên bảng <code>products</code> chưa tồn tại.</p>
       </div>
     </div>
 
@@ -961,7 +961,7 @@ $ curl -s -X PATCH localhost:$API_SERVER_PORT/api/v1/products/$UUID \
       </div>
       <div class="jd-node is-tint c-orange" data-node="d2">
         <span class="k">2</span><span class="t"><span lang="en">The logs</span><span lang="vi">Log hệ thống</span></span>
-        <div class="d mono">make app-logs | grep &lt;trace_id&gt;</div>
+        <div class="d mono">task app-logs | grep &lt;trace_id&gt;</div>
         <div class="d" lang="en">Every line of that request: SQL, errors, the access log.</div>
         <div class="d" lang="vi">Xem toàn bộ nhật ký liên quan đến request đó: câu lệnh SQL, lỗi chi tiết và access log.</div>
       </div>
@@ -979,7 +979,7 @@ $ curl -s -X PATCH localhost:$API_SERVER_PORT/api/v1/products/$UUID \
       <div>
         <div class="jd-tablewrap"><table class="jd-params">
           <tr><th>API_ENVIRONMENT</th><th><span lang="en">logs go to</span><span lang="vi">log ghi vào</span></th></tr>
-          <tr><td>development</td><td><span lang="en"><b>the console only</b>, coloured. Read them with <code>make app-logs</code> (follows the app container). No files are written.</span><span lang="vi"><b>Chỉ hiển thị ra console</b>, có định dạng màu sắc trực quan. Đọc log theo thời gian thực bằng lệnh <code>make app-logs</code>. Ở môi trường này không ghi log ra file.</span></td></tr>
+          <tr><td>development</td><td><span lang="en"><b>the console only</b>, coloured. Read them with <code>task app-logs</code> (follows the app container). No files are written.</span><span lang="vi"><b>Chỉ hiển thị ra console</b>, có định dạng màu sắc trực quan. Đọc log theo thời gian thực bằng lệnh <code>task app-logs</code>. Ở môi trường này không ghi log ra file.</span></td></tr>
           <tr><td><span lang="en">anything else</span><span lang="vi">môi trường khác</span></td><td><span lang="en"><b>files only</b>, one JSON object per line, rotated (10 MB, 5 backups, 7 days, gzip — <code>LOG_MAX_*</code>, <code>LOG_COMPRESS</code>).</span><span lang="vi"><b>Chỉ ghi ra file</b>, mỗi dòng là một JSON object, có cơ chế tự động xoay vòng log (rotate: 10 MB/file, lưu 5 bản backup, lưu 7 ngày, nén gzip — cấu hình qua <code>LOG_MAX_*</code>, <code>LOG_COMPRESS</code>).</span></td></tr>
         </table></div>
         <div class="jd-tablewrap" style="margin-top:14px"><table class="jd-params">
@@ -996,10 +996,10 @@ $ curl -s -X PATCH localhost:$API_SERVER_PORT/api/v1/products/$UUID \
         <div class="jd-term" lang="en" data-copy="commands"><div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
 <pre data-hl="bash">
 # development: follow the console
-$ make app-logs
+$ task app-logs
 
 # only one request
-$ make app-logs | grep 51c05e85-eec0-4cb3-bb23-76c9844ac268
+$ task app-logs | grep 51c05e85-eec0-4cb3-bb23-76c9844ac268
 
 # any other environment: the files
 $ grep 51c05e85 storage/logs/*.log
@@ -1008,17 +1008,17 @@ $ tail -f storage/logs/http.log | jq 'select(.status >= 500)'
 <div class="jd-term" lang="vi" data-copy="commands"><div class="jd-term-bar"><i></i><i></i><i></i><span>terminal</span></div>
 <pre data-hl="bash">
 # development: theo dõi console
-$ make app-logs
+$ task app-logs
 
 # chỉ một request
-$ make app-logs | grep 51c05e85-eec0-4cb3-bb23-76c9844ac268
+$ task app-logs | grep 51c05e85-eec0-4cb3-bb23-76c9844ac268
 
 # môi trường khác: đọc file
 $ grep 51c05e85 storage/logs/*.log
 $ tail -f storage/logs/http.log | jq 'select(.status >= 500)'
 </pre></div>
         <h3 style="margin-top:18px"><span lang="en">The three lines of that 500 (development console)</span><span lang="vi">Ba dòng log của lỗi 500 đó (console development)</span></h3>
-        <div class="jd-term"><div class="jd-term-bar"><i></i><i></i><i></i><span>make app-logs</span></div>
+        <div class="jd-term"><div class="jd-term-bar"><i></i><i></i><i></i><span>task app-logs</span></div>
 <pre data-hl="bash" data-lines="2-6">
 INFO   SQL_EXECUTION   {"trace_id": "51c05e85-…", "query_name": "GetSessionByHash", …}
 ERROR  SQL_EXECUTION   {"trace_id": "51c05e85-…", "query_name": "UpdateProduct",
@@ -1030,8 +1030,8 @@ ERROR  HTTP_ACCESS_LOG {"trace_id": "51c05e85-…", "status": 500, "method": "PA
          "path": "/api/v1/products/9f87c2a6-…", "request_payload": {"name":"Iced coffee"},
          "error": "Error #01: ERROR: relation \"products\" does not exist (SQLSTATE 42P01)\n", …}
 </pre></div>
-        <p class="jd-hint" style="margin-top:10px" lang="en">Read it bottom-up: the access log says <i>which request</i> failed; the SQL line says <i>which query, which file and line</i>, and the Postgres error. Here: <b>run <code>make migrate-up</code></b>.</p>
-        <p class="jd-hint" style="margin-top:10px" lang="vi">Đọc log theo thứ tự từ dưới lên: dòng access log cho bạn biết <i>request nào</i> bị lỗi; dòng SQL log chỉ đích danh <i>câu truy vấn nào, ở file nào và dòng bao nhiêu</i>, cùng mã lỗi chi tiết từ PostgreSQL. Trong trường hợp này: <b>chỉ cần chạy lệnh <code>make migrate-up</code> là xong</b>.</p>
+        <p class="jd-hint" style="margin-top:10px" lang="en">Read it bottom-up: the access log says <i>which request</i> failed; the SQL line says <i>which query, which file and line</i>, and the Postgres error. Here: <b>run <code>task migrate-up</code></b>.</p>
+        <p class="jd-hint" style="margin-top:10px" lang="vi">Đọc log theo thứ tự từ dưới lên: dòng access log cho bạn biết <i>request nào</i> bị lỗi; dòng SQL log chỉ đích danh <i>câu truy vấn nào, ở file nào và dòng bao nhiêu</i>, cùng mã lỗi chi tiết từ PostgreSQL. Trong trường hợp này: <b>chỉ cần chạy lệnh <code>task migrate-up</code> là xong</b>.</p>
       </div>
     </div>
 
@@ -1039,8 +1039,8 @@ ERROR  HTTP_ACCESS_LOG {"trace_id": "51c05e85-…", "status": 500, "method": "PA
     <h3 style="margin-top:34px"><span lang="en">5.2 · ?t_debug — an X-ray of one request</span><span lang="vi">5.2 · ?t_debug — soi toàn bộ một request</span></h3>
     <div class="jd-grid-2">
       <div>
-        <p lang="en">Add <code>?t_debug=&lt;value&gt;</code> to any URL and send the header <code>X-Internal-Secret: &lt;AUTH_INTERNAL_SECRET&gt;</code> (in a browser, add it with an extension such as ModHeader). The value is <code>TRACER_DEBUG_VALUE</code> in your <code>.env</code> (<code>.env.example</code> leaves it empty and <code>make app-init</code> writes a random 4-digit value; set a different value in each environment; the parameter name itself is <code>TRACER_DEBUG_KEY</code>, <code>t_debug</code> in <code>.env.example</code>; neither has a built-in default). The request runs normally, but instead of its JSON you get a report:</p>
-        <p lang="vi">Chỉ cần thêm <code>?t_debug=&lt;giá_trị&gt;</code> vào bất kỳ URL nào và gửi header <code>X-Internal-Secret: &lt;AUTH_INTERNAL_SECRET&gt;</code> (trên trình duyệt, thêm header bằng extension như ModHeader). Giá trị bí mật này được định nghĩa bởi biến <code>TRACER_DEBUG_VALUE</code> trong file <code>.env</code> của bạn (<code>.env.example</code> để trống, <code>make app-init</code> ghi một giá trị ngẫu nhiên 4 chữ số; mỗi môi trường nên đặt một giá trị khác nhau; tên tham số là <code>TRACER_DEBUG_KEY</code>, trong <code>.env.example</code> là <code>t_debug</code>; cả hai đều không có giá trị mặc định trong code). Request vẫn được xử lý bình thường, nhưng thay vì nhận về JSON thông thường, bạn sẽ nhận được một bản báo cáo phân tích toàn diện:</p>
+        <p lang="en">Add <code>?t_debug=&lt;value&gt;</code> to any URL and send the header <code>X-Internal-Secret: &lt;AUTH_INTERNAL_SECRET&gt;</code> (in a browser, add it with an extension such as ModHeader). The value is <code>TRACER_DEBUG_VALUE</code> in your <code>.env</code> (<code>.env.example</code> leaves it empty and <code>task app-init</code> writes a random 4-digit value; set a different value in each environment; the parameter name itself is <code>TRACER_DEBUG_KEY</code>, <code>t_debug</code> in <code>.env.example</code>; neither has a built-in default). The request runs normally, but instead of its JSON you get a report:</p>
+        <p lang="vi">Chỉ cần thêm <code>?t_debug=&lt;giá_trị&gt;</code> vào bất kỳ URL nào và gửi header <code>X-Internal-Secret: &lt;AUTH_INTERNAL_SECRET&gt;</code> (trên trình duyệt, thêm header bằng extension như ModHeader). Giá trị bí mật này được định nghĩa bởi biến <code>TRACER_DEBUG_VALUE</code> trong file <code>.env</code> của bạn (<code>.env.example</code> để trống, <code>task app-init</code> ghi một giá trị ngẫu nhiên 4 chữ số; mỗi môi trường nên đặt một giá trị khác nhau; tên tham số là <code>TRACER_DEBUG_KEY</code>, trong <code>.env.example</code> là <code>t_debug</code>; cả hai đều không có giá trị mặc định trong code). Request vẫn được xử lý bình thường, nhưng thay vì nhận về JSON thông thường, bạn sẽ nhận được một bản báo cáo phân tích toàn diện:</p>
         <div class="jd-rules" style="grid-template-columns:minmax(0,1fr)">
           <div class="jd-rule"><span class="n" style="background:var(--orange)">▸</span>
             <p lang="en"><b>Every SQL query</b> with real values, its duration, its result row(s) or its error with file:line.</p>
@@ -1199,7 +1199,7 @@ func (s *ProductService) UpdateProduct(ctx context.Context, uid uuid.UUID, input
     return updated, nil
 }
 </pre></div>
-        <div class="jd-term" style="margin-top:12px"><div class="jd-term-bar"><i></i><i></i><i></i><span>make app-logs</span></div>
+        <div class="jd-term" style="margin-top:12px"><div class="jd-term-bar"><i></i><i></i><i></i><span>task app-logs</span></div>
 <pre data-hl="bash">
 INFO  service/product_service.go:61  product: updated
       {"trace_id": "5e42d7bb-4372-4751-a5ea-8f353705c32e", "product_uuid": "992b8856-…"}
@@ -1222,9 +1222,9 @@ INFO  service/product_service.go:61  product: updated
     </div>
 
     <div class="jd-errlist">
-      <div class="jd-errrow"><span class="code">build</span><div><b>CreateProduct undefined (type *sqlc.Queries has no field or method CreateProduct)</b> · <b>undefined: sqlc.CreateProductParams</b><span class="do" lang="en">You changed or added a query but didn't regenerate. Run <code>make sqlc</code>.</span><span class="do" lang="vi">Bạn vừa thêm hoặc sửa câu lệnh SQL trong file query nhưng chưa sinh lại mã nguồn Go. Cách sửa: Chạy lệnh <code>make sqlc</code>.</span></div></div>
-      <div class="jd-errrow"><span class="code">500</span><div><b>relation "products" does not exist (SQLSTATE 42P01)</b> <span lang="en">— in the logs; the client only sees "Internal Server Error"</span><span lang="vi">— trong file log; phía client chỉ thấy "Internal Server Error"</span><span class="do" lang="en">The table (or a column) the code needs is not in your database yet. Run <code>make migrate-up</code>. (Teammates pulling your branch must run it too.)</span><span class="do" lang="vi">Bảng (hoặc cột) mà code truy vấn chưa tồn tại trong database của bạn. Cách sửa: Chạy lệnh <code>make migrate-up</code> (nhắc đồng đội khi pull branch của bạn về cũng cần chạy lệnh này).</span></div></div>
-      <div class="jd-errrow"><span class="code">start</span><div><b>failed to build domain.ProductService: missing dependencies … missing type: domain.ProductRepository</b><span class="do" lang="en">Fx can't build something because no <code>fx.Provide</code> returns that type. Read the <b>last</b> "missing type" — that's what to provide in <code>module.go</code> (often: forgot <code>fx.As(new(domain.X))</code>, so only the struct was provided, not the interface). The app does not start at all; the error is in <code>make app-logs</code>.</span><span class="do" lang="vi">Uber Fx không thể khởi tạo đối tượng vì không tìm thấy hàm <code>fx.Provide</code> nào cung cấp kiểu dữ liệu đó. Hãy đọc dòng "missing type" <b>cuối cùng</b> trong thông báo — đó chính là kiểu bạn cần đăng ký trong <code>module.go</code> (lỗi phổ biến nhất: quên bọc <code>fx.As(new(domain.X))</code>, dẫn tới Fx chỉ nhận diện struct cụ thể chứ không nhận diện Interface). Lỗi này khiến app không thể khởi động; bạn có thể xem chi tiết trong <code>make app-logs</code>.</span></div></div>
+      <div class="jd-errrow"><span class="code">build</span><div><b>CreateProduct undefined (type *sqlc.Queries has no field or method CreateProduct)</b> · <b>undefined: sqlc.CreateProductParams</b><span class="do" lang="en">You changed or added a query but didn't regenerate. Run <code>task sqlc</code>.</span><span class="do" lang="vi">Bạn vừa thêm hoặc sửa câu lệnh SQL trong file query nhưng chưa sinh lại mã nguồn Go. Cách sửa: Chạy lệnh <code>task sqlc</code>.</span></div></div>
+      <div class="jd-errrow"><span class="code">500</span><div><b>relation "products" does not exist (SQLSTATE 42P01)</b> <span lang="en">— in the logs; the client only sees "Internal Server Error"</span><span lang="vi">— trong file log; phía client chỉ thấy "Internal Server Error"</span><span class="do" lang="en">The table (or a column) the code needs is not in your database yet. Run <code>task migrate-up</code>. (Teammates pulling your branch must run it too.)</span><span class="do" lang="vi">Bảng (hoặc cột) mà code truy vấn chưa tồn tại trong database của bạn. Cách sửa: Chạy lệnh <code>task migrate-up</code> (nhắc đồng đội khi pull branch của bạn về cũng cần chạy lệnh này).</span></div></div>
+      <div class="jd-errrow"><span class="code">start</span><div><b>failed to build domain.ProductService: missing dependencies … missing type: domain.ProductRepository</b><span class="do" lang="en">Fx can't build something because no <code>fx.Provide</code> returns that type. Read the <b>last</b> "missing type" — that's what to provide in <code>module.go</code> (often: forgot <code>fx.As(new(domain.X))</code>, so only the struct was provided, not the interface). The app does not start at all; the error is in <code>task app-logs</code>.</span><span class="do" lang="vi">Uber Fx không thể khởi tạo đối tượng vì không tìm thấy hàm <code>fx.Provide</code> nào cung cấp kiểu dữ liệu đó. Hãy đọc dòng "missing type" <b>cuối cùng</b> trong thông báo — đó chính là kiểu bạn cần đăng ký trong <code>module.go</code> (lỗi phổ biến nhất: quên bọc <code>fx.As(new(domain.X))</code>, dẫn tới Fx chỉ nhận diện struct cụ thể chứ không nhận diện Interface). Lỗi này khiến app không thể khởi động; bạn có thể xem chi tiết trong <code>task app-logs</code>.</span></div></div>
       <div class="jd-errrow"><span class="code">vet</span><div><b>*fakeProductRepository does not implement domain.ProductRepository (missing method …)</b><span class="do" lang="en">You added a method to an interface; add it to the test fake as well (3.9).</span><span class="do" lang="vi">Bạn vừa khai báo thêm method mới vào Interface trong Domain; hãy nhớ khai báo bổ sung method đó vào Mock Repository trong file test (bước 3.9).</span></div></div>
       <div class="jd-errrow"><span class="code">404</span><div><b>API is not found</b><span class="do" lang="en">No route matches. Check the path (<code>/api/v1/products</code> — the <code>/api/v1</code> part comes from <code>Version()</code>), that you added the line in <code>Register</code>, and that the app actually restarted (see "nothing changed" below). A malformed <code>:uuid</code> (e.g. <code>/products/abc</code>) also gets this 404, with <code>code: NOT_FOUND</code>.</span><span class="do" lang="vi">Không có route nào khớp với URL được gọi. Hãy kiểm tra lại: đường dẫn đã chuẩn chưa (<code>/api/v1/products</code> — tiền tố <code>/api/v1</code> được sinh từ hàm <code>Version()</code>), bạn đã thêm dòng đăng ký route trong hàm <code>Register</code> chưa, và app container đã thực sự reload code mới chưa (xem lỗi "sửa code không thấy đổi" bên dưới). <code>:uuid</code> sai định dạng (vd. <code>/products/abc</code>) cũng nhận 404 này, kèm <code>code: NOT_FOUND</code>.</span></div></div>
       <div class="jd-errrow"><span class="code">405</span><div><b>HTTP method is not allowed for this endpoint</b><span class="do" lang="en">The path exists, the method doesn't — e.g. <code>PUT</code> instead of <code>PATCH</code>. The response has <code>code: METHOD_NOT_ALLOWED</code> and an <code>Allow</code> header listing the methods that do exist.</span><span class="do" lang="vi">Đường dẫn URL thì đúng nhưng sai HTTP Method — ví dụ gọi <code>PUT</code> thay vì <code>PATCH</code>. Response có <code>code: METHOD_NOT_ALLOWED</code> và header <code>Allow</code> liệt kê các method đang có.</span></div></div>
@@ -1234,14 +1234,14 @@ INFO  service/product_service.go:61  product: updated
       <div class="jd-errrow"><span class="code">401</span><div><b>Token has expired</b> · <b>Invalid token</b><span class="do" lang="en">The 15 minutes are up, or the token has a typo. Log in again (or refresh).</span><span class="do" lang="vi">Token đã hết hạn 15 phút, hoặc bị gõ sai. Bạn chỉ cần đăng nhập lại (hoặc refresh) để lấy token mới.</span></div></div>
       <div class="jd-errrow"><span class="code w">200</span><div><b>"message": "product_updated"</b><span class="do" lang="en">A raw key instead of a sentence: the key has no text in <code>registerTranslations</code> (3.8), or it is misspelled.</span><span class="do" lang="vi">Response trả về key thô thay vì câu thông báo hoàn chỉnh: do key này chưa được khai báo câu dịch trong hàm <code>registerTranslations</code> (bước 3.8), hoặc bạn gõ sai chính tả tên key.</span></div></div>
       <div class="jd-errrow"><span class="code w">200</span><div><b lang="en">A field is empty in the response although the database has it</b><b lang="vi">Một trường (field) bị rỗng trong response dù database có dữ liệu</b><span class="do" lang="en">The field is missing in a mapping: <code>mapProduct</code> (repository) or <code>NewProductResponse</code> (DTO). If you added a cache, check that writes delete the cached entry.</span><span class="do" lang="vi">Field bị bỏ sót ở một khâu mapping: <code>mapProduct</code> (repository) hoặc <code>NewProductResponse</code> (DTO). Nếu bạn có thêm cache, kiểm tra các thao tác ghi đã xóa entry trong cache.</span></div></div>
-      <div class="jd-errrow"><span class="code w">?</span><div><b lang="en">Nothing changed after I edited the code</b><b lang="vi">Sửa code rồi mà không thấy có gì thay đổi</b><span class="do" lang="en">Air (hot reload) rebuilds on every <code>.go</code> save. If the build fails, it prints the compiler error in <code>make app-logs</code> and the old version keeps running. Fix the error, or run <code>go build ./...</code> to see it. Air does not watch <code>.sql</code> files — run <code>make sqlc</code> / <code>make migrate-up</code> yourself.</span><span class="do" lang="vi">Công cụ Air (hot reload) sẽ tự động build lại mỗi khi bạn lưu file <code>.go</code>. Nếu code bị lỗi biên dịch, nó sẽ in thông báo lỗi trong <code>make app-logs</code> và tiếp tục chạy bản build cũ trước đó. Hãy sửa hết lỗi biên dịch, hoặc chạy <code>go build ./...</code> để kiểm tra. Lưu ý rằng Air không theo dõi các file <code>.sql</code> — bạn cần tự tay chạy <code>make sqlc</code> hoặc <code>make migrate-up</code>.</span></div></div>
+      <div class="jd-errrow"><span class="code w">?</span><div><b lang="en">Nothing changed after I edited the code</b><b lang="vi">Sửa code rồi mà không thấy có gì thay đổi</b><span class="do" lang="en">Air (hot reload) rebuilds on every <code>.go</code> save. If the build fails, it prints the compiler error in <code>task app-logs</code> and the old version keeps running. Fix the error, or run <code>go build ./...</code> to see it. Air does not watch <code>.sql</code> files — run <code>task sqlc</code> / <code>task migrate-up</code> yourself.</span><span class="do" lang="vi">Công cụ Air (hot reload) sẽ tự động build lại mỗi khi bạn lưu file <code>.go</code>. Nếu code bị lỗi biên dịch, nó sẽ in thông báo lỗi trong <code>task app-logs</code> và tiếp tục chạy bản build cũ trước đó. Hãy sửa hết lỗi biên dịch, hoặc chạy <code>go build ./...</code> để kiểm tra. Lưu ý rằng Air không theo dõi các file <code>.sql</code> — bạn cần tự tay chạy <code>task sqlc</code> hoặc <code>task migrate-up</code>.</span></div></div>
     </div>
 
     <h3 style="margin-top:30px"><span lang="en">Checklist before you open a PR</span><span lang="vi">Checklist trước khi tạo PR</span></h3>
     <div class="jd-grid-2">
       <div class="jd-rules" style="grid-template-columns:minmax(0,1fr)">
         <div class="jd-rule"><span class="n" style="background:var(--blue)">✓</span><p lang="en">New migration pair with a working <code>down</code>; old migrations untouched.</p><p lang="vi">Tạo đủ cặp migration mới với hàm <code>down</code> hoạt động chuẩn xác; tuyệt đối không sửa các migration cũ.</p></div>
-        <div class="jd-rule"><span class="n" style="background:var(--blue)">✓</span><p lang="en"><code>make sqlc</code> run and the generated files committed.</p><p lang="vi">Đã chạy <code>make sqlc</code> và commit đầy đủ các file Go được sinh tự động.</p></div>
+        <div class="jd-rule"><span class="n" style="background:var(--blue)">✓</span><p lang="en"><code>task sqlc</code> run and the generated files committed.</p><p lang="vi">Đã chạy <code>task sqlc</code> và commit đầy đủ các file Go được sinh tự động.</p></div>
         <div class="jd-rule"><span class="n" style="background:var(--purple)">✓</span><p lang="en">Rules live in the service; the handler only translates HTTP.</p><p lang="vi">Mọi quy tắc nghiệp vụ nằm gọn trong Service; Handler chỉ làm nhiệm vụ tiếp nhận và điều phối HTTP.</p></div>
         <div class="jd-rule"><span class="n" style="background:var(--purple)">✓</span><p lang="en">Routes stay inside the authenticated group, each wrapped by the Guard with its own permission (in the feature's <code>domain/permission.go</code> and in a migration); any <code>guard.Public</code> one is deliberate and reviewed.</p><p lang="vi">Các endpoint đều nằm trong group có xác thực, mỗi cái bọc bằng Guard với permission riêng (có trong <code>domain/permission.go</code> của feature và trong một migration); endpoint <code>guard.Public</code> nào cũng phải có lý do rõ ràng và được review kỹ.</p></div>
         <div class="jd-rule"><span class="n" style="background:var(--purple)">✓</span><p lang="en">Every new route has its line in <code>Docs()</code>, and its DTO fields carry <code>binding</code> and <code>example</code> tags, so <code>/docs</code> shows them.</p><p lang="vi">Mỗi route mới có dòng tương ứng trong <code>Docs()</code>, và field của DTO có tag <code>binding</code> và <code>example</code>, để <code>/docs</code> hiển thị đủ.</p></div>
@@ -1249,7 +1249,7 @@ INFO  service/product_service.go:61  product: updated
       <div class="jd-rules" style="grid-template-columns:minmax(0,1fr)">
         <div class="jd-rule"><span class="n" style="background:var(--pink)">✓</span><p lang="en">Every new message key has its text in <code>registerTranslations</code>.</p><p lang="vi">Mọi key thông báo mới đều được khai báo bản dịch đầy đủ trong <code>registerTranslations</code>.</p></div>
         <div class="jd-rule"><span class="n" style="background:var(--pink)">✓</span><p lang="en">If you cache an entity, every write that changes it deletes the cached entry.</p><p lang="vi">Nếu có cache một entity, mọi thao tác ghi làm thay đổi nó đều xóa entry trong cache.</p></div>
-        <div class="jd-rule"><span class="n" style="background:var(--green)">✓</span><p lang="en">A test for each service branch; <code>make test</code> and <code>make vet</code> pass; <code>make fmt</code> run.</p><p lang="vi">Đã viết Unit Test cho từng nhánh logic của Service; các lệnh <code>make test</code>, <code>make vet</code> và <code>make fmt</code> đều pass.</p></div>
+        <div class="jd-rule"><span class="n" style="background:var(--green)">✓</span><p lang="en">A test for each service branch; <code>task test</code> and <code>task vet</code> pass; <code>task fmt</code> run.</p><p lang="vi">Đã viết Unit Test cho từng nhánh logic của Service; các lệnh <code>task test</code>, <code>task vet</code> và <code>task fmt</code> đều pass.</p></div>
         <div class="jd-rule"><span class="n" style="background:var(--green)">✓</span><p lang="en">No <code>tracer.Stop</code> left, no secrets in logs.</p><p lang="vi">Đã xóa hết các dòng <code>tracer.Stop</code> thử nghiệm, không để lọt mật khẩu hay thông tin bí mật trong log.</p></div>
       </div>
     </div>
