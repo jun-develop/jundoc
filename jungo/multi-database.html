@@ -278,8 +278,8 @@ err := s.repo.WithTransaction(ctx, func(txCtx context.Context) error {
         <p lang="en"><code>internal/app/fx.go</code>: add <code>analytics.Module</code> next to <code>primary.Module</code>.</p>
         <p lang="vi"><code>internal/app/fx.go</code>: thêm <code>analytics.Module</code> cạnh <code>primary.Module</code>.</p></div>
       <div class="jd-rule"><span class="n" style="background:var(--pink)">5</span>
-        <p lang="en"><code>Makefile</code>: add <code>ANALYTICS_DSN</code> / <code>ANALYTICS_DIR</code> and the matching <code>migrate-*</code> targets.</p>
-        <p lang="vi"><code>Makefile</code>: thêm <code>ANALYTICS_DSN</code> / <code>ANALYTICS_DIR</code> và các target <code>migrate-*</code> tương ứng.</p></div>
+        <p lang="en"><code>Taskfile.yml</code>: add <code>ANALYTICS_DSN</code> / <code>ANALYTICS_DIR</code> and the matching <code>migrate-*</code> tasks.</p>
+        <p lang="vi"><code>Taskfile.yml</code>: thêm <code>ANALYTICS_DSN</code> / <code>ANALYTICS_DIR</code> và các task <code>migrate-*</code> tương ứng.</p></div>
       <div class="jd-rule"><span class="n" style="background:var(--pink)">6</span>
         <p lang="en">Ping it from <code>health:check</code>; add the <code>ANALYTICS_*</code> variables to <code>.env.example</code> and <code>deploy/</code>.</p>
         <p lang="vi">Ping nó trong <code>health:check</code>; thêm các biến <code>ANALYTICS_*</code> vào <code>.env.example</code> và <code>deploy/</code>.</p></div>

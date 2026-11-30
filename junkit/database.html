@@ -33,6 +33,7 @@
         <div class="jd-chips">
       <span class="jd-chip">github.com/jun-develop/junkit/database</span>
       <span class="jd-chip">github.com/jun-develop/junkit/database/postgres</span>
+      <span class="jd-chip">github.com/jun-develop/junkit/database/migrate</span>
       <span class="jd-chip"><span lang="en">Fx: <code>postgres.Module</code> → provides <code>*postgres.DB</code></span><span lang="vi">Fx: <code>postgres.Module</code> → cung cấp <code>*postgres.DB</code></span></span>
       <span class="jd-chip"><span lang="en">Depends on: fx · pgx/v5 · zap · junkit/logger · junkit/sqlfmt</span><span lang="vi">Phụ thuộc: fx · pgx/v5 · zap · junkit/logger · junkit/sqlfmt</span></span>
     </div>
@@ -687,6 +688,73 @@ func MaskDSN(dsn string) string
             </ul>
           </div>
         </div>
+
+        <h3 style="margin-top:28px">database/migrate</h3>
+        <div class="jd-syms" style="margin-top:10px">
+          <div class="jd-sym c-blue">
+            <div class="jd-sym-head"><span class="jd-kind">type</span><span class="jd-sym-name">Record · Option · Migrator</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">
+type Record struct {
+    Version   int64
+    Name      string
+    Batch     int
+    AppliedAt *time.Time
+    Status    string // "Applied" | "Pending"
+}
+
+type Option func(*Migrator)
+func WithFunctionsFS(fsys fs.FS) Option
+func WithTableName(name string) Option
+func WithLockID(id int64) Option
+
+func New(db *postgres.DB, migrationsFS fs.FS, opts ...Option) *Migrator
+</pre>
+            </div>
+            <ul>
+              <li lang="en"><code>New</code> constructs a Laravel-style pure-Go database migrator that manages a <code>schema_migrations (id, version, migration, batch, applied_at)</code> table.</li>
+              <li lang="vi"><code>New</code> khởi tạo engine migration thuần Go theo phong cách Laravel, quản lý bảng <code>schema_migrations (id, version, migration, batch, applied_at)</code>.</li>
+              <li lang="en"><code>WithFunctionsFS</code> provides an optional <code>fs.FS</code> containing idempotent SQL functions (e.g. <code>CREATE OR REPLACE FUNCTION</code>) to re-run after migrations.</li>
+              <li lang="vi"><code>WithFunctionsFS</code> cung cấp <code>fs.FS</code> chứa các hàm SQL dạng idempotent (như <code>CREATE OR REPLACE FUNCTION</code>) để tự động cập nhật lại sau khi migrate.</li>
+            </ul>
+          </div>
+
+          <div class="jd-sym c-blue">
+            <div class="jd-sym-head"><span class="jd-kind">method</span><span class="jd-sym-name">Migrate · Rollback · Status · Refresh · Reset</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">
+func (m *Migrator) Migrate(ctx context.Context, steps ...int) ([]string, error)
+func (m *Migrator) Rollback(ctx context.Context, steps int, rollbackBatch bool) ([]string, error)
+func (m *Migrator) Status(ctx context.Context) ([]Record, error)
+func (m *Migrator) Refresh(ctx context.Context) ([]string, error)
+func (m *Migrator) Reset(ctx context.Context) ([]string, error)
+</pre>
+            </div>
+            <ul>
+              <li lang="en"><code>Migrate</code> discovers pending <code>*.up.sql</code> files, acquires a PostgreSQL advisory lock, runs each in a transaction, records the new batch, and runs functions.</li>
+              <li lang="vi"><code>Migrate</code> quét các file <code>*.up.sql</code> chưa chạy, lấy advisory lock của PostgreSQL, chạy từng file trong transaction, ghi nhận batch mới và cập nhật functions.</li>
+              <li lang="en"><code>Rollback</code> undoes the last batch (if <code>rollbackBatch=true</code>) or the last N migrations by executing their corresponding <code>*.down.sql</code> files.</li>
+              <li lang="vi"><code>Rollback</code> hoàn tác cả batch gần nhất (nếu <code>rollbackBatch=true</code>) hoặc lùi N migration bằng cách chạy các file <code>*.down.sql</code> tương ứng.</li>
+              <li lang="en"><code>Status</code> returns all discovered migrations with their applied status, batch number, and timestamp.</li>
+              <li lang="vi"><code>Status</code> trả về toàn bộ migration cùng trạng thái đã chạy, số batch và thời gian thực thi.</li>
+              <li lang="en"><code>Refresh</code> rolls back all migrations and re-runs them from scratch. <code>Reset</code> rolls back all without re-running.</li>
+              <li lang="vi"><code>Refresh</code> rollback toàn bộ và chạy lại từ đầu. <code>Reset</code> rollback toàn bộ mà không chạy lại.</li>
+            </ul>
+          </div>
+
+          <div class="jd-sym c-blue">
+            <div class="jd-sym-head"><span class="jd-kind">func</span><span class="jd-sym-name">Create</span></div>
+            <div class="jd-term">
+              <pre data-hl="go">
+func Create(dir, name string) (upPath, downPath string, err error)
+</pre>
+            </div>
+            <ul>
+              <li lang="en"><code>Create</code> detects the latest sequence number in <code>dir</code> and atomically generates a new <code>%06d_%s.up.sql</code> and <code>.down.sql</code> pair with standard template comments.</li>
+              <li lang="vi"><code>Create</code> tự động phát hiện số thứ tự lớn nhất trong <code>dir</code> và sinh cặp file <code>%06d_%s.up.sql</code> và <code>.down.sql</code> kèm mẫu comment chuẩn.</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <!-- ============================================================ 7. IN JUNGO -->
@@ -745,8 +813,8 @@ func MaskDSN(dsn string) string
             </tr>
             <tr>
               <td>internal/database/primary/migrate.go</td>
-              <td lang="en">Each migration and the SQL functions run in their own transaction, under a lock.</td>
-              <td lang="vi">Mỗi migration và các SQL function chạy trong transaction riêng, có khoá.</td>
+              <td lang="en">Wraps <code>junkit/database/migrate</code> with embedded <code>migrations/*.sql</code> and <code>functions/*.sql</code>. Pure Go, cross-platform.</td>
+              <td lang="vi">Bọc <code>junkit/database/migrate</code> với <code>migrations/*.sql</code> và <code>functions/*.sql</code> nhúng sẵn. Thuần Go, đa nền tảng.</td>
             </tr>
             <tr>
               <td>internal/console/commands/health_check_command.go</td>

@@ -69,8 +69,7 @@
       <tr><td><span lang="en">Go (latest)</span><span lang="vi">Go (mới nhất)</span></td><td><span lang="en"><code>task feature</code> / <code>task command</code> run the scaffold on your machine; also needed for your editor's Go support. Minimum 1.27.4.</span><span lang="vi"><code>task feature</code> / <code>task command</code> chạy scaffold trên máy bạn; editor cũng cần Go để gợi ý code. Tối thiểu 1.27.4.</span></td></tr>
       <tr><td>git</td><td><span lang="en">Cloning the repo.</span><span lang="vi">Clone repo.</span></td></tr>
       <tr><td>task</td><td><span lang="en">Task runner (<a href="https://taskfile.dev" target="_blank" rel="noopener">go-task</a>). Runs every <code>task …</code> command in this guide. Can be installed via brew/scoop or automatically during <code>task app-init</code>.</span><span lang="vi">Task runner (<a href="https://taskfile.dev" target="_blank" rel="noopener">go-task</a>). Chạy mọi lệnh <code>task …</code> trong hướng dẫn này. Có thể cài qua brew/scoop hoặc tự động khi chạy <code>task app-init</code>.</span></td></tr>
-      <tr><td>migrate</td><td><span lang="en">(golang-migrate) <code>task migrate-up</code>, <code>migrate-down</code>, <code>migrate-create</code>. Runs from your machine against the Postgres inside Docker.</span><span lang="vi">(golang-migrate) <code>task migrate-up</code>, <code>migrate-down</code>, <code>migrate-create</code>. Chạy từ máy bạn vào Postgres trong Docker.</span></td></tr>
-      <tr><td>psql</td><td><span lang="en">PostgreSQL client. <code>task migrate-up</code> uses it to apply SQL functions and load demo users.</span><span lang="vi">PostgreSQL client. <code>task migrate-up</code> dùng nó để nạp SQL function và nạp user demo.</span></td></tr>
+      <tr><td>psql</td><td><span lang="en">(Optional) PostgreSQL client for <code>task export-db</code> or manual queries. Not needed for running migrations (handled by pure Go).</span><span lang="vi">(Tùy chọn) PostgreSQL client cho <code>task export-db</code> hoặc query thủ công. Không cần để chạy migration (đã xử lý bằng Go thuần).</span></td></tr>
       <tr><td>jq</td><td><span lang="en">Pretty-prints JSON in the <code>curl … | jq</code> examples. Those examples also read <code>$API_SERVER_PORT</code> and other values from <code>.env</code>, so load it into your shell first: <code>set -a; source .env; set +a</code>.</span><span lang="vi">Định dạng JSON cho dễ đọc trong các ví dụ <code>curl … | jq</code>. Các ví dụ đó còn đọc <code>$API_SERVER_PORT</code> và các giá trị khác trong <code>.env</code>, nên hãy nạp file này vào shell trước: <code>set -a; source .env; set +a</code>.</span></td></tr>
       <tr><td>sqlc</td><td><span lang="en"><code>task sqlc</code> — generates Go code from <code>.sql</code> queries. Needed after <code>task feature</code> or any query change.</span><span lang="vi"><code>task sqlc</code> — sinh code Go từ câu query <code>.sql</code>. Cần sau mỗi lần <code>task feature</code> hoặc sửa query.</span></td></tr>
     </table></div>
@@ -98,8 +97,8 @@ $ brew install --cask docker-desktop
 # 3. Go (latest) + go-task (task runner)
 $ brew install go go-task
 
-# 4. migrate + sqlc + psql (libpq = psql client only, no server)
-$ brew install golang-migrate sqlc libpq
+# 4. sqlc + psql (libpq = psql client only, optional for task export-db)
+$ brew install sqlc libpq
 $ brew link --force libpq
 </pre>
         </div>
@@ -118,8 +117,8 @@ $ brew install --cask docker-desktop
 # 3. Go (bản mới nhất) + go-task (task runner)
 $ brew install go go-task
 
-# 4. migrate + sqlc + psql (libpq = chỉ có psql client, không cài server)
-$ brew install golang-migrate sqlc libpq
+# 4. sqlc + psql (libpq = chỉ có psql client, tùy chọn cho task export-db)
+$ brew install sqlc libpq
 $ brew link --force libpq
 </pre>
         </div>
@@ -138,8 +137,8 @@ $ scoop install git task
 # 2. Go (latest)
 $ scoop install go
 
-# 3. migrate + sqlc + psql (psql ships with postgresql)
-$ scoop install migrate sqlc postgresql
+# 3. sqlc + psql (psql ships with postgresql, optional for task export-db)
+$ scoop install sqlc postgresql
 
 # 4. Docker Desktop — restart if asked, open it, wait for "Engine running"
 $ winget install -e --id Docker.DockerDesktop
@@ -158,8 +157,8 @@ $ scoop install git task
 # 2. Go (bản mới nhất)
 $ scoop install go
 
-# 3. migrate + sqlc + psql (psql đi kèm postgresql)
-$ scoop install migrate sqlc postgresql
+# 3. sqlc + psql (psql đi kèm postgresql, tùy chọn cho task export-db)
+$ scoop install sqlc postgresql
 
 # 4. Docker Desktop — khởi động lại máy nếu được hỏi, mở app, chờ "Engine running"
 $ winget install -e --id Docker.DockerDesktop
@@ -799,10 +798,11 @@ func (c *SyncProductsCommand) Run(ctx context.Context, args []string) error {
       </div>
       <div class="jd-cheat-group c-green">
         <h4><span lang="en">Database</span><span lang="vi">Cơ sở dữ liệu</span></h4>
-        <div class="jd-cheat-row"><code>task migrate-up</code><span><span lang="en">apply (+ seed in dev)</span><span lang="vi">áp dụng (+ seed khi dev)</span></span></div>
-        <div class="jd-cheat-row"><code>task migrate-down</code><span><span lang="en">roll back the last one</span><span lang="vi">lùi migration cuối</span></span></div>
-        <div class="jd-cheat-row"><code>task migrate-refresh</code><span><span lang="en">⚠ drop everything & re-run</span><span lang="vi">⚠ xóa hết & chạy lại</span></span></div>
-        <div class="jd-cheat-row"><code>task migrate-create NAME=add_x</code><span><span lang="en">new migration file</span><span lang="vi">tạo file migration</span></span></div>
+        <div class="jd-cheat-row"><code>task migrate-up</code><span><span lang="en">apply (+ seed in dev, pure Go)</span><span lang="vi">áp dụng (+ seed khi dev, thuần Go)</span></span></div>
+        <div class="jd-cheat-row"><code>task migrate-down</code><span><span lang="en">roll back batch or STEP=N</span><span lang="vi">lùi batch hoặc STEP=N</span></span></div>
+        <div class="jd-cheat-row"><code>task migrate-status</code><span><span lang="en">show migration status table</span><span lang="vi">xem bảng trạng thái</span></span></div>
+        <div class="jd-cheat-row"><code>task migrate-refresh</code><span><span lang="en">⚠ drop everything &amp; re-run</span><span lang="vi">⚠ xóa hết &amp; chạy lại</span></span></div>
+        <div class="jd-cheat-row"><code>task migrate-create NAME=add_x</code><span><span lang="en">new migration pair (pure Go)</span><span lang="vi">tạo cặp file migration (thuần Go)</span></span></div>
         <div class="jd-cheat-row"><code>task db-seed</code><span><span lang="en">re-seed demo users</span><span lang="vi">seed lại user demo</span></span></div>
         <div class="jd-cheat-row"><code>task export-db</code><span><span lang="en">dump the database to ./&lt;DB_NAME&gt;_&lt;time&gt;.sql</span><span lang="vi">dump database ra ./&lt;DB_NAME&gt;_&lt;time&gt;.sql</span></span></div>
         <div class="jd-cheat-row"><code>task sqlc</code><span><span lang="en">regenerate sqlc code</span><span lang="vi">sinh lại code sqlc</span></span></div>

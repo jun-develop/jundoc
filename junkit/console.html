@@ -474,10 +474,8 @@ func SetDefault(t *Terminal)</pre>
             </tr>
             <tr>
               <td>internal/console/commands/migrate_command.go</td>
-              <td lang="en"><code>db:migrate</code> → <code>Infof("Applied %s", file)</code> per migration,
-                <code>Successf("Database is up to date")</code></td>
-              <td lang="vi"><code>db:migrate</code> → <code>Infof("Applied %s", file)</code> cho mỗi migration,
-                <code>Successf("Database is up to date")</code></td>
+              <td lang="en"><code>db:migrate [up|rollback|status|refresh|create]</code> → <code>Successf</code>, <code>Warnf</code>, <code>Confirm</code>, <code>Box</code> for database migration lifecycle</td>
+              <td lang="vi"><code>db:migrate [up|rollback|status|refresh|create]</code> → <code>Successf</code>, <code>Warnf</code>, <code>Confirm</code>, <code>Box</code> quản lý vòng đời migration database</td>
             </tr>
             <tr>
               <td>internal/features/auth/command/cleanup_tokens_command.go</td>
